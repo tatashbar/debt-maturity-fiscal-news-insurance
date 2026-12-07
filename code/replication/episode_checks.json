@@ -1,0 +1,37 @@
+{
+  "timing_identification": [
+    {
+      "discounted_cost": 1.0,
+      "first": 1.0,
+      "scores": [
+        2.4024071634168935,
+        1.7348892651591974,
+        1.7348892651591974
+      ],
+      "strict_span": false
+    },
+    {
+      "discounted_cost": 1.0,
+      "first": 1.0,
+      "scores": [
+        2.4024071634168935,
+        -0.26766442961389036,
+        3.7993776102860917
+      ],
+      "strict_span": true
+    }
+  ],
+  "BEA_anchor_peak_trough": {
+    "wwii": [
+      1.8,
+      43.3,
+      7.6
+    ],
+    "korea": [
+      8.2,
+      15.7,
+      12.2
+    ]
+  },
+  "verified_episode_screens": 36
+}

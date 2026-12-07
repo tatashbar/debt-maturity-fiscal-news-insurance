@@ -1,0 +1,15 @@
+Official replication CSV hash verified.
+180 baseline intervals and both signed asset-cap checks reproduce byte-for-byte.
+Rational vertices and the directed objective bounds reproduce.
+timing: archived checks reproduce.
+binding_witness: archived checks reproduce.
+reversal: archived checks reproduce.
+equal_pv: archived checks reproduce.
+Exact financial reversal certificate: byte-for-byte match.
+Historical calibration, joint block draws and absolute welfare table: verified.
+pairs_bootstrap: reproduced
+episodes: reproduced
+episode_checks: reproduced
+Both fitted-history finite certificates and 60 maturity checks reproduced byte-for-byte.
+Canonical zero-tail finite profile matches the estimated full-precision path.
+exit 0

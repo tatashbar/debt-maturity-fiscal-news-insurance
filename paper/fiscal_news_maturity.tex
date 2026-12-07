@@ -1,0 +1,1176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+% Figures: graphicx when its pdfTeX support files are installed; otherwise the pdfTeX primitive is used directly.
+\IfFileExists{epstopdf-base.sty}{\usepackage{graphicx}}{%
+  \newcommand{\includegraphics}[2][]{\pdfximage width .78\linewidth {#2}\pdfrefximage\pdflastximage}}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BB}{\mathfrak B}
+\newcommand{\kr}{\kappa_{\mathrm r}}
+\newcommand{\kv}{\kappa_{\mathrm v}}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Ordinary debt offers little insurance against persistent fiscal news: estimated spending responses and an exception for reversals}}
+
+\title{Ordinary debt offers little insurance against persistent fiscal news:\\ estimated spending responses
+and an exception for reversals}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent How much of the insurance that state-indexed debt would give can a government obtain from ordinary
+debt of different maturities, when it can issue only positive amounts and must respect balance-sheet limits?
+In a Ramsey economy with one date of fiscal news we derive the loss of the best ordinary book relative to
+indexed debt, to second order in the size of the news, in closed form. The formula shows that what matters
+is the date of a payment relative to the spending episode, not its duration. We feed the formula with the
+response of United States government purchases to narrative military news. For news equal to 1 percent of
+lagged potential GDP the estimated annual response peaks at 0.349 percentage point, and a menu of
+maturities up to 30 years recovers 0.000051 log basis point of welfare, which is 8.58 percent of the loss
+under bills alone. An interval computation at finite shock size confirms both numbers. A one-year pulse
+gives 48 percent and permanent news 1 percent. An anticipated reversal of spending is an exception: above
+an explicit threshold, two positive maturities replace indexed debt exactly. The two largest spending
+episodes in the sample, the Second World War and the Korean War, do not pass the reversal test under the
+counterfactuals we examine. Finally, with a face limit, protected dated payments and bounded public
+assets, the loss stays of the order of the squared shock at every maturity ceiling.
+\end{abstract}
+
+\noindent\textbf{Keywords:} government debt; maturity structure; fiscal insurance; government spending news;
+debt limits.
+
+\noindent\textbf{JEL codes:} E62, H21, H63.
+
+\section{Introduction}
+Ordinary debt can hedge public spending because fiscal news changes the value of the government's
+obligations. A bond whose price falls when spending needs rise transfers resources to the government in the
+state where they are needed, although its face is fixed. Angeletos (2002) and Buera and Nicolini (2004)
+showed that with enough maturities this channel can replace state-contingent debt completely. Their examples
+need very large long and short positions. This paper asks how much of the channel is left when the
+government may hold only a positive book of ordinary bonds up to a finite maturity, and when a face limit,
+protection of dated payments and a limit on public assets restrict the book.
+
+The paper has four results.
+
+The first is a formula. In a Ramsey economy with log consumption, linear production and one date of
+fiscal news, the welfare loss of the best ordinary book relative to state-indexed debt is, to second order
+in the size $\delta$ of the news,
+\[
+ \frac{h\,\delta^2}{8}\,\min_{p\in\PP}\frac{A(p)^2}{T(p)} ,
+\]
+where $p$ is the vector of shares of the debt value by payment date, $\PP$ is the set of shares that the
+balance-sheet limits allow, $A$ is linear in $p$ and $T$ is quadratic (Theorem~\ref{thm:local}). When $A$
+has one sign, the minimum is at a corner of $\PP$. The term $A$ has two parts. One is the discounted change
+in public spending. The other is the exposure of the book: a positive payment that falls while spending is
+high is worth more in exactly the state where resources are scarce. Moving a payment out of the spending
+episode removes the second part. Moving it further out changes only $T$, and by little. So the formula
+separates the date of a payment relative to the episode from duration.
+
+The second result is a calibration. We estimate the response of United States government purchases to the
+narrative military news of Ramey and Zubairy (2018) by local projections and put the whole response path
+into the formula. Purchases build up for two years after the news and then decline slowly. A menu of
+maturities up to 30 years recovers 8.58 percent of the loss under bills alone. In absolute terms the gain
+is 0.000051 log basis point for news of 1 percent of lagged potential GDP, about one twenty-thousandth of a
+basis point. If the buildup is replaced by an immediate peak with the same estimated rate of decline, the
+share is 27.57 percent, more than three times as large. For a one-year pulse the share is 48.37 percent, and
+98.94 percent of that gain is already obtained from a bond that pays one year after the news. For permanent
+news the share is 1.00 percent.
+
+The third result is an exception. If a rise in spending is followed by an anticipated cut, the prices of
+two positive maturities move in opposite directions relative to the transfer that is needed, and a positive
+two-date book can reproduce the indexed allocation exactly. Proposition~\ref{prop:reversal} gives the
+threshold: with a spending profile $(1,-r,0,\dots)$ and no limit on the later share, the cut must exceed
+$r_*=.7381$ of the initial rise in the benchmark. We then ask whether the two largest spending episodes in
+the sample provide such a reversal. They do not. Purchases fell sharply after the Second World War and
+after the Korean War, but relative to a baseline without mobilization they stayed above it, and the test of
+the proposition fails in all 36 variants that we examine. Part of the cuts was itself later news.
+
+The fourth result is a floor. With a limit on original face, a fraction $\eta>0$ of each dated payment that
+must stay in place after the news, and a bound on the assets the government may hold against it, the loss
+is at least a constant times $\min\{\delta^2,\eta\delta/\BB\}$ at every maturity ceiling, where $\BB$
+depends on the discount factor and the asset bound (Proposition~\ref{prop:floor}). For fixed protection and
+finite asset capacity the loss therefore has the same order as under bills, however long the book. The
+proof does not assume a lower bound on consumption.
+
+All welfare numbers are small. This is a statement about the model: with log consumption and a news shock
+of one point of output, the whole gain from indexing a one-year pulse is 0.000771 log basis point. The
+shares are the informative objects, and Section~\ref{sec:timing} shows that they depend on preferences.
+
+Section~\ref{sec:lit} places the results in the literature. Section~\ref{sec:model} sets out the economy and
+the limits. Section~\ref{sec:formula} derives the formula. Section~\ref{sec:emp} gives the calibration,
+Section~\ref{sec:timing} the timing results, Section~\ref{sec:reversal} the reversal result and the two
+episodes, Section~\ref{sec:limits} the role of the limits and the floor, and Section~\ref{sec:finite} the
+computations at finite shock size. Section~\ref{sec:ai} describes how the work was carried out and its
+limits.
+
+\section{Related literature}\label{sec:lit}
+\emph{State-contingent debt and its replacement by maturities.} Lucas and Stokey (1983) characterize
+optimal taxation with state-contingent debt; our indexed benchmark is their allocation in a special case.
+Barro (1979) and Aiyagari, Marcet, Sargent and Sepp\"al\"a (2002) study tax smoothing without contingent
+debt, and Bohn (1990) the choice of financial instruments that hedge the budget. Chari, Christiano and Kehoe
+(1994) quantify the role of state-contingent returns. Angeletos (2002) and Buera and Nicolini (2004) show
+that non-contingent debt of enough maturities implements the complete-markets allocation, and that the
+positions required are large multiples of output, long in one maturity and short in another. We keep
+commitment and remove the short positions.
+
+\emph{Persistence.} That persistence weakens the maturity hedge is known. Angeletos (2002) observes that
+with more persistent shocks interest rates vary less, so that the required positions grow, without bound
+as persistence approaches a unit root. Faraglia, Marcet and Scott (2010) call the persistence of shocks the
+key to the size of the positions, and they measure the share of the gains from complete markets that a debt
+policy preserves relative to a balanced budget. Faraglia, Marcet and Scott (2008) use the persistence of
+debt to assess fiscal insurance in OECD countries. Our contribution on this point is the constrained
+counterpart: a closed form for the share of the bill loss that a positive book recovers, its monotone
+decline in persistence, and its value on an estimated spending path rather than at a chosen persistence
+parameter.
+
+\emph{Limits on positions.} Lustig, Sleet and Yeltekin (2008) impose short-sale constraints on nominal
+debt of several maturities in a model with sticky prices and solve it numerically. Nosbusch (2008) finds
+that the gains from maturity management remain significant under leverage constraints. Faraglia, Marcet,
+Oikonomou and Scott (2019) remove the assumption that all debt is repurchased and reissued each period;
+their restriction is close in spirit to the protected fraction of dated payments here. Bhandari, Evans,
+Golosov and Sargent (2017) use second-order approximations of Ramsey plans in incomplete markets and
+characterize the portfolio that minimizes a measure of fiscal risk. Debortoli, Nunes and Yared (2017) drop
+commitment. We did not find an earlier statement of the formula of Theorem~\ref{thm:local}, of the reversal
+threshold of Proposition~\ref{prop:reversal}, or of the floor of Proposition~\ref{prop:floor}.
+
+\emph{Measurement.} Ramey (2011) and Ramey and Zubairy (2018) identify anticipated government spending
+through narrative military news; we use their data and not their multipliers. Berndt, Lustig and Yeltekin
+(2012) also use defense news and estimate that about 9 percent of fiscal shocks was absorbed by lower
+returns on United States debt. That number is a measured share of the financing of shocks. Our 8.58 percent
+is a different object: the share of a welfare loss that maturity recovers in a model. The two should not
+be compared.
+
+\section{Economy and debt books}\label{sec:model}
+\subsection{Households, technology and taxes}
+Time starts at the date of the news, $t=0$. A representative household has utility
+\[
+ \sum_{t\ge0}\beta^t\Bigl[\log c_t-\frac{n_t^{1+\nu}}{1+\nu}\Bigr],\qquad \nu>0 .
+\]
+Labour $n_t$ produces output one for one, and $c_t=n_t-g_t$ after public purchases $g_t$. At date $0$ one
+of two equally likely states $s\in\{-,+\}$ is revealed, and purchases are
+\[
+ g_{t,s}=g+s\,\delta\,a_t ,
+\]
+where $a_t$ is a fixed bounded profile and $\delta\ge0$ is the size of the news. No further uncertainty
+arrives. The government taxes labour at a proportional rate. The household's condition $1-\tau_t=n_t^\nu
+c_t$ gives a primary surplus $\tau_tn_t-g_t=c_t(1-n_t^{1+\nu})$. In units of marginal utility the surplus
+is
+\[
+ \Psi_t=1-n_t^{1+\nu}.
+\]
+Write $w_t=\beta^t$. The discounted surpluses in state $s$, in units of marginal utility, are
+$H_s=\sum_{t\ge0}w_t\Psi_{t,s}$.
+
+\subsection{Books}
+A real zero-coupon bond with face $f_j$ pays at date $j$. After the news its value in units of marginal
+utility is $w_jf_j/c_{j,s}$. An \emph{ordinary} book is a vector of faces $f_j\ge0$ for $0\le j\le J$, the
+same in both states. A payment at $j=0$ is a bill that matures at the news date; a payment at $j=1$ is a
+bond with one more period to run. The book must be worth the discounted surpluses in each state:
+\begin{equation}\label{eq:budget}
+ H_s=\sum_{j=0}^J\frac{w_jf_j}{n_{j,s}-g_{j,s}},\qquad s\in\{-,+\}.
+\end{equation}
+An \emph{indexed} book may in addition promise nonnegative payments that depend on the state. The book is
+sold before the news, and every plan raises the same proceeds, so
+\begin{equation}\label{eq:mean}
+ \tfrac12(H_-+H_+)=H,\qquad H=\frac{1-\bar n^{1+\nu}}{1-\beta},
+\end{equation}
+where $\bar n\in(g,1)$ is labour in the economy without news and $c=\bar n-g$ is consumption there. With an
+indexed book, \eqref{eq:mean} is the only restriction, as long as both $H_s$ are positive. With an
+ordinary book the two equations \eqref{eq:budget} must hold with the same faces.
+
+\subsection{Limits}
+The book is subject to three limits.
+
+\emph{Face.} Original face is bounded: $\sum_jf_j\le F$.
+
+\emph{Protection.} At the news a fraction $1-\eta$ of each later payment is retired at its fair value. The
+fraction $\eta\in[0,1]$ stays in place and is paid at its date. Afterwards the government rolls over
+one-period bills.
+
+\emph{Assets.} Let $R_{t,s}$ be the value at date $t$ of all remaining primary surpluses and $S_{t,s}$ the
+value of the protected original payments still outstanding, both in goods. The bill that the government
+must roll over is $D_{t,s}=R_{t,s}-S_{t,s}$. A negative $D$ is a public asset. We require
+$D_{t,s}\ge-M$ with $M\ge0$.
+
+A limit on the par value of continuing positive debt is also allowed. In the local results it is assumed
+slack. The computations of Section~\ref{sec:finite} impose it with a tight value. There is no limit on the
+market value of the book and no floor on consumption.
+
+\subsection{Benchmark}
+The benchmark has $\beta=.97$ per year, $g=.20$, $\nu=1$, and debt equal to $.60$ of output. This gives
+$\bar n=.988653$ and $c=.788653$, so $cH=.60\,\bar n$. Shock sizes are stated in percentage points of
+output without news: a peak of one point means $\delta\max_t|a_t|=.01\,\bar n$. Welfare differences are
+reported in log basis points: $10^4(1-\beta)$ times the difference in expected discounted utility. With
+log consumption this is the permanent proportional change in consumption that has the same welfare effect.
+
+\section{The loss of the best ordinary book}\label{sec:formula}
+\subsection{Shares and the feasible set}
+Let $p_j=w_jf_j/(cH)$ be the share of date $j$ in the value of the debt at the prices of the economy
+without news. In that economy the three limits define the set
+\begin{equation}\label{eq:P}
+ \PP=\Bigl\{p\ge0:\ \sum_{j=0}^Jp_j=1,\quad \sum_{j=0}^J\frac{p_j}{w_j}\le\frac{F}{cH},\quad
+ \eta\sum_{j=t}^Jp_j\le w_t\Bigl(1+\frac{M}{cH}\Bigr)\ \text{ for }1\le t\le J\Bigr\}.
+\end{equation}
+The first inequality is the face limit, since $f_j=cHp_j/w_j$. The second is the asset limit: at date $t$
+the protected payments that remain are worth $\eta\,cH\sum_{j\ge t}p_j/w_t$ in goods, the remaining
+surpluses are worth $cH$, and the difference may not fall below $-M$.
+
+\subsection{The formula}
+Define
+\[
+ n_g=\frac{\bar n}{\bar n+\nu c},\qquad z=(1+\nu)\,c\,\bar n^{\nu},\qquad
+ h=\frac1{c^{2}}+\frac{\nu}{c\,\bar n}.
+\]
+In the benchmark $n_g=.5563$, $z=1.5594$ and $h=2.8903$. For $p\in\PP$ let
+\begin{equation}\label{eq:AT}
+ A(p)=\kr\sum_{t\ge0}w_ta_t+\kv\sum_{j=0}^Jp_ja_j,\qquad
+ T(p)=\frac{z^2}{1-\beta}-2zH+H^2\sum_{j=0}^J\frac{p_j^2}{w_j},
+\end{equation}
+with $\kr=2zn_g$ and $\kv=2H(1-n_g)$. The first term of $A$ is the discounted change in public spending.
+The second is the exposure of the book to spending at its payment dates. $T$ measures how cheaply labour
+can be moved to change the surpluses and the prices of the book. Let $V^I(\delta)$ and $V^O_J(\delta)$ be
+the largest expected utility with an indexed book and with an ordinary book of horizon $J$.
+
+\begin{theorem}[Loss of the best ordinary book]\label{thm:local}
+Fix a finite horizon $J$, a bounded profile $a$ and a face limit $F>cH$. Suppose that in the economy
+without news the limit on continuing par is slack for a book of bills, so that only the limits in
+\eqref{eq:P} can bind. Then
+\[
+ V^I(\delta)-V_J^O(\delta)=\frac{h\,\delta^2}{8}\,\min_{p\in\PP}\frac{A(p)^2}{T(p)}+o(\delta^2).
+\]
+If $A$ has one sign on $\PP$, the minimum is attained at a vertex of $\PP$. For a book with a single
+payment date $j$ that belongs to $\PP$, the share of the loss under bills that is recovered is
+\begin{equation}\label{eq:recovery}
+ 1-\frac{T_0}{T_j}\Bigl(\frac{A(e_j)}{A(e_0)}\Bigr)^{2},\qquad T_j=T(e_j)=\frac{z^2}{1-\beta}-2zH+\frac{H^2}{w_j}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the indexed plan and an exact expression for the loss.} With an indexed book the planner
+maximizes expected utility subject to \eqref{eq:mean}. With a multiplier $\xi$ on \eqref{eq:mean} and
+$k=1+\xi(1+\nu)$, each $n^*_{t,s}$ maximizes
+\[
+ \varphi(n;g_{t,s})=\log(n-g_{t,s})-\frac{k\,n^{1+\nu}}{1+\nu},\qquad\text{so}\qquad
+ \frac1{n^*_{t,s}-g_{t,s}}=k\,(n^*_{t,s})^{\nu}.
+\]
+The multiplier $k(\delta)$ is smooth and even in $\delta$, because the two states change places when
+$\delta$ changes sign and the mean budget is strictly monotone in $k$; at $\delta=0$ it equals
+$k_0=1/(c\bar n^\nu)$. For any plan that satisfies \eqref{eq:mean}, the terms in $\xi$ cancel and
+\begin{equation}\label{eq:lossid}
+ V^I-V=\tfrac12\sum_{s}\sum_{t\ge0}w_t\,\ell_{t,s},\qquad
+ \ell_{t,s}=\varphi(n^*_{t,s};g_{t,s})-\varphi(n_{t,s};g_{t,s})\ge0 .
+\end{equation}
+Each $\ell_{t,s}$ is the shortfall of a strictly concave function from its maximum. Its second derivative
+at the maximum is $-h$ at $\delta=0$, so $\ell_{t,s}=\tfrac h2(n_{t,s}-n^*_{t,s})^2$ to leading order.
+
+\emph{Step 2: the linear restriction.} Differentiating the first-order condition gives $\partial
+n^*/\partial g=n_g$ and $\partial c^*/\partial g=n_g-1$ at $\delta=0$. Write
+$n_{t,s}=n^*_{t,s}+\delta v_{t,s}$. To first order, with $(1+\nu)\bar n^\nu=z/c$,
+\[
+ H_+-H_-=-\frac zc\,\delta\Bigl[2n_g\sum_tw_ta_t+\sum_tw_t(v_{t,+}-v_{t,-})\Bigr].
+\]
+The value of an ordinary book with shares $p$ is $H\sum_jp_j\,c/c_{j,s}$, and
+$c/c_{j,s}=1+\bigl[(1-n_g)s\,a_j-v_{j,s}\bigr]\delta/c$ to first order. The two budgets \eqref{eq:budget}
+can hold with common faces only if the difference of the book values equals $H_+-H_-$. Multiplying by
+$c/\delta$, this is
+\begin{equation}\label{eq:linear}
+ \sum_{t\ge0}\bigl(Hp_t-z\,w_t\bigr)\bigl(v_{t,+}-v_{t,-}\bigr)=A(p),
+\end{equation}
+with $p_t=0$ for $t>J$. The scale of the faces is free, and an antisymmetric change of labour moves the
+mean budget \eqref{eq:mean} only at second order, so meeting the mean does not change the leading
+coefficient.
+
+\emph{Step 3: the quadratic problem.} By \eqref{eq:lossid} the loss is
+$\tfrac h4\delta^2\sum_{s,t}w_tv_{t,s}^2$ to leading order. In the coordinates $\sqrt{w_t}\,v_{t,s}$ the
+left side of \eqref{eq:linear} is an inner product with a vector of squared norm
+$2\sum_t(Hp_t-zw_t)^2/w_t=2T(p)$. This is positive, since $z>0$ and the dates after $J$ have positive
+weight. By the Cauchy--Schwarz inequality the smallest value of $\sum_{s,t}w_tv_{t,s}^2$ subject to
+\eqref{eq:linear} is $A(p)^2/(2T(p))$, attained by a direction that is antisymmetric in the two states and
+bounded. The loss coefficient for shares $p$ is therefore $hA(p)^2/(8T(p))$.
+
+\emph{Step 4: the bound is attained (outline).} Take $p$ in the interior of the limits. The minimizing
+direction of Step 3 is bounded and, by state, constant after date $J$. Three adjustments are available: its
+amplitude, a common change of labour, and a common rescaling of the faces. The derivatives of the difference
+of the two budgets, of the mean surplus and of the mean proceeds with respect to these three adjustments
+form a matrix that is triangular after elimination of the mean surplus, with nonzero diagonal entries
+because $T(p)>0$, $\bar n>0$ and $H>0$. The implicit function theorem then gives exact plans that satisfy
+\eqref{eq:budget} and \eqref{eq:mean}, with the first-order labour changes of Step 3. They stay uniformly
+close to the economy without news, so the limits remain slack. For a $p$ on the boundary of $\PP$, mix it
+with a small weight on bills, which gives slack in every limit because $F>cH$, and let the weight go to
+zero after $\delta$.
+
+\emph{Step 5: no ordinary plan does better (outline).} Take ordinary plans with loss at most that of the
+bill plan, which is $O(\delta^2)$. Faces on finitely many dates lie in a compact set, so along a
+subsequence the shares converge to some $p$, and $p\in\PP$ because the limits are closed conditions. By
+\eqref{eq:lossid} and strict concavity, cells where labour is within a fixed distance of $n^*$ satisfy
+$\sum w_t(n_{t,s}-n^*_{t,s})^2\le C\delta^2$. In the remaining cells $\ell_{t,s}$ is bounded below by a
+constant times both $|n_{t,s}-n^*_{t,s}|$ and the remainder in the expansion of $1-n^{1+\nu}$, because of
+the logarithm at zero consumption and the growth of $n^{1+\nu}$; their total weight is therefore
+$O(\delta^2)$, and their contribution to the budgets, after division by $\delta$, is $O(\delta)$. The
+payment dates $j\le J$ have weights at least $\beta^J$, so they are near cells for small $\delta$, and the
+expansion of the prices in Step 2 applies to them. In the near cells the tails after a date $K$
+contribute $O(\beta^{K/2})$ to the linear budget by the Cauchy--Schwarz inequality, and on each fixed
+prefix the expansion is uniform. Letting $K$ grow, the scaled labour changes satisfy \eqref{eq:linear} in
+the limit, and Step 3 bounds the loss below by $hA(p)^2\delta^2/(8T(p))-o(\delta^2)$.
+
+\emph{Step 6: vertices.} $\sqrt{T(p)}$ is the norm of the vector $\bigl((Hp_t-zw_t)/\sqrt{w_t}\bigr)_t$,
+which is affine in $p$, so it is convex. Let $A>0$ on $\PP$ and $p=\sum_i\lambda_ip^{(i)}$ a convex
+combination. Then
+\[
+ \frac{\sqrt{T(p)}}{A(p)}\le\frac{\sum_i\lambda_i\sqrt{T(p^{(i)})}}{\sum_i\lambda_iA(p^{(i)})}
+ \le\max_i\frac{\sqrt{T(p^{(i)})}}{A(p^{(i)})} .
+\]
+So the largest value of $\sqrt T/A$, which is the smallest value of $A^2/T$, is attained at a vertex. The
+case $A<0$ is the same with $-A$. Formula \eqref{eq:recovery} is the ratio of the coefficients at $e_j$ and
+at $e_0$.
+\end{proof}
+
+Steps 1 to 3 and 6 are complete. Steps 4 and 5 are given in outline. As a check that does not depend on
+them, we solved the exact nonlinear problems with bills, with one later zero and with books of two and
+three dates in fixed proportions, in 50-digit arithmetic, for several profiles. The ratio of the exact loss
+to the formula tends to one as the shock shrinks (Appendix~\ref{app:replication}).
+
+If $A$ changes sign on $\PP$, the minimum in the theorem is zero and the loss is of smaller order than
+$\delta^2$. Section~\ref{sec:reversal} shows that the loss is then exactly zero for small shocks in a
+leading case.
+
+\section{Calibration to historical spending news}\label{sec:emp}
+\subsection{Estimation}
+We use the quarterly data of Ramey and Zubairy (2018) for the United States, 1889 to 2015, and their
+narrative series of news about military spending. For each horizon of 0 to 39 quarters we regress real
+government purchases divided by potential GDP on the current news, scaled by lagged nominal potential GDP,
+and on four lags of news, of purchases over potential GDP and of output over potential GDP. Potential GDP
+is the polynomial trend of the data file. The origins are the same at all horizons: 461 quarters from
+1891Q1 to 2006Q1, with outcomes through 2015Q4. This is a reduced-form response of purchases. We do not
+estimate a multiplier, and we do not use the autocorrelation of the news series as the persistence of
+spending.
+
+We average the forty quarterly coefficients into ten annual ones. In units of percentage points of
+potential GDP per one percent of news they are
+\[
+ (.12283,\ .30253,\ .34871,\ .30653,\ .12224,\ .01354,\ -.03609,\ -.04191,\ -.05492,\ -.04430).
+\]
+The response peaks in year 2, counting the year of the news as year 0. For the baseline path we keep the
+first two annual coefficients, and from the peak on we use a geometric decline fitted by least squares to
+the peak and the following four years. The fitted annual factor is $\rho=.578$. The fitted path is
+extended beyond year 9 with the same factor. Figure~\ref{fig:profiles} shows the estimates.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.78\linewidth]{Spending_News_Profiles.pdf}
+\caption{Estimated annual response of government purchases to military news, divided by its own peak. The
+dashed line is the geometric decline fitted to the full-sample response from its peak. Data: Ramey and
+Zubairy (2018).}\label{fig:profiles}
+\end{figure}
+
+\subsection{The path in the model}
+Theorem~\ref{thm:local} maps a whole path into a loss. We use the benchmark of Section~\ref{sec:model},
+maturities up to 30 years, a face limit of $1.50$ times output, protection $\eta=.25$ and no public assets.
+With debt of $.60$ of output every pure date up to year 29 belongs to $\PP$: the most expensive one needs
+face $.60/\beta^{29}=1.45$ of output. On all the paths of Table~\ref{tab:emp} the term $A$ has one sign at
+every date, so the best book has a single payment date, and we take the best date up to year 29.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Estimated spending paths in the model, for a peak response of one point of output}\label{tab:emp}
+\begin{tabular}{lrrrr}
+\toprule
+Path & Fitted $\rho$ & Share recovered & Loss under bills & Gain from maturity\\
+ & & (percent) & (log bp) & (log bp)\\
+\midrule
+Baseline, buildup kept & .578 & 8.58 & .004844 & .000416\\
+Sample from 1947 & .745 & 4.45 & .008357 & .000372\\
+No window touching 1939--46 & .690 & 10.25 & .005043 & .000517\\
+Baseline decline, immediate peak & .578 & 27.57 & .002846 & .000785\\
+Raw ten-year path, with its signs & --- & 12.77 & .003651 & .000466\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The baseline share is 8.58 percent. The estimated peak is $0.349$ point for news of one percent of lagged
+potential GDP. At that scale the loss under bills is $.000589$ log basis point and the gain from maturity
+is $.000051$. A menu of two periods chooses bills on the baseline path, because the later bond pays while
+spending is still building up. With the raw ten-year path the best date is year 8. The raw path is negative
+after year 5, but its lowest value is $-.16$ of the peak, while a zero of $A$ would need about $-7.48$; the
+estimated path is far from the reversal case of Section~\ref{sec:reversal}. Setting the negative values to
+zero gives 8.70 percent. The row with an immediate peak is a model counterfactual and not a second
+estimate.
+
+Other specifications give similar shares: 9.01 percent with eight lags, 8.06 percent when the outcome is
+the change in purchases from the quarter before the news, divided by lagged potential GDP, and 8.57 percent
+with eight annual bins instead of ten (Appendix~\ref{app:emp}).
+
+\subsection{Sampling uncertainty}
+A moving-block bootstrap draws whole rows, each with its regressors and its forty outcomes, fits all forty
+projections again, forms the annual path and the fitted decline again and evaluates the formula. With
+blocks of 24 quarters the central 95 percent interval of 1,999 draws is 3.22 to 17.63 percent for the share
+recovered and .0000113 to .000183 log basis point for the gain at the jointly estimated size of the
+response. With blocks of 40 quarters the intervals are 2.97 to 17.92 percent and .0000105 to .000136. These
+intervals are conditional on the specification and on the way the path is extended. They are not
+inference that is robust to a change in the fiscal regime.
+
+\section{Crossing the spending window}\label{sec:timing}
+\subsection{Pulses}
+Let spending rise for $L$ dates: $a_t=1$ for $0\le t<L$ and zero afterwards. A payment at $j<L$ leaves the
+exposure term of $A$ in place. The first payment at $j=L$ removes it. Later dates change only $T_j$, which
+exceeds $T_0$ by $H^2(w_j^{-1}-1)$. For $L=1$ the values are $T_0=79.2785$, $T_1=79.2960$ and
+$T_{29}=80.0812$. Moving the payment from year 1 to year 29 adds 0.511 percentage point to the share
+recovered. So 98.94 percent of the gain that 30 years of maturity can give is obtained from the bond that
+pays one year after the news.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Pulses of different length: share of the loss under bills that is recovered, and gain at a peak of
+one point}\label{tab:timing}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Share (percent)} & \multicolumn{3}{c}{Gain (log bp)}\\
+Spending profile & During & After & Year 29 & During & After & Year 29\\
+\midrule
+One-year pulse & 0 & 47.86 & 48.37 & 0 & .000369 & .000373\\
+Two-year pulse & .02 & 30.04 & 30.71 & .0000005 & .000670 & .000685\\
+Four-year pulse & .07 & 17.53 & 18.28 & .0000049 & .001248 & .001302\\
+Eight-year pulse & .17 & 10.05 & 10.78 & .0000393 & .002332 & .002500\\
+Permanent news & --- & --- & 1.00 & --- & --- & .004584\\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize ``During'' is a payment at the last date of the pulse, ``after'' a payment at
+the first date beyond it.\par}
+\end{table}
+
+The loss under bills is .000771 log basis point for the one-year pulse and .457277 for permanent news of
+the same size. Longer pulses are costlier and maturity recovers a smaller share of the cost.
+
+\subsection{Persistence}
+For a geometric profile $a_t=\rho^t$ the exposure term at date $j$ is proportional to $\rho^j$ and the
+spending term to $1/(1-\beta\rho)$:
+\[
+ A(e_j)=\frac{\kr}{1-\beta\rho}+\kv\rho^j,\qquad
+ \frac{A(e_j)}{A(e_0)}=1-\frac{\kv(1-\rho^j)}{A(e_0)} .
+\]
+As $\rho$ rises, $1-\rho^j$ falls and $A(e_0)$ rises, so the ratio rises and the share
+\eqref{eq:recovery} falls, for every $j\ge1$. Rescaling the path to hold discounted spending fixed does not
+change the share. Figure~\ref{fig:persistence} shows the share at year 29.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.72\linewidth]{persistence.pdf}
+\caption{Share of the loss under bills recovered by a payment at year 29, for geometric spending profiles
+$a_t=\rho^t$, from formula \eqref{eq:recovery}. The share is 48.4 percent for a one-year pulse and 1.0
+percent for permanent news.}\label{fig:persistence}
+\end{figure}
+
+\subsection{The date of the payment and not the label of the bond}
+The rule concerns the date of a payment relative to the episode. Three examples make the point. If the news
+arrives today and spending changes only next year, $a=(0,1,0,\dots)$, a bond that pays next year raises the
+loss by 95 percent relative to bills, which already pay outside the episode; a payment two years after the
+news recovers 0.045 percent. A bond with 30 annual coupons of 4 percent and principal at the end recovers
+46.26 percent for a one-year pulse, less than the 48.37 percent of the zero with the same final date,
+because part of its value is paid at the shock date. And for the baseline path of
+Section~\ref{sec:emp}, a two-period menu does nothing.
+
+\subsection{Preferences}
+The share depends on the curvature of the disutility of labour. For a one-year pulse and a payment one
+year after the news it is 36.71 percent at $\nu=.5$, 47.86 percent at $\nu=1$ and 56.29 percent at
+$\nu=2$. When labour is nearly linear in disutility, $1-n_g$ is small: labour absorbs public purchases with
+little change in private consumption, the exposure term shrinks, and so does the effect of the payment
+date. The numbers of this paper are therefore not structural across preferences. All results are for log
+consumption.
+
+\section{When can a fiscal reversal be hedged exactly?}\label{sec:reversal}
+\subsection{The threshold}
+\begin{proposition}[Positive spanning of an anticipated reversal]\label{prop:reversal}
+Let $a=(1,-r,0,0,\dots)$ with $0<r<1/\beta$, so that discounted spending still rises in the high state.
+Consider a menu of the two dates $0$ and $1$, and let $s_{\max}$ be the largest share of date $1$ in
+$\PP$. Let
+\[
+ r_*(s)=\frac{\kr+\kv(1-s)}{\beta\kr+\kv s}.
+\]
+If $r>r_*(s_{\max})$, then for all sufficiently small $\delta$ there is an ordinary book with positive
+faces at the two dates that implements the indexed allocation exactly, provided the limit on continuing
+par is slack at that book. If $r<r_*(s_{\max})$, the loss of the two-date menu has a positive coefficient
+on $\delta^2$. Nothing is claimed when $r=r_*(s_{\max})$.
+\end{proposition}
+
+\begin{proof}
+At the indexed allocation let $q_{j,s}=w_j/c^*_{j,s}$, $Q_j=q_{j,-}/q_{j,+}$ and $\varrho=H^*_-/H^*_+$.
+Both $H^*_s$ are positive for small $\delta$. If $\varrho$ lies strictly between $Q_0$ and $Q_1$, put
+\[
+ \pi=\frac{\varrho-Q_0}{Q_1-Q_0},\qquad f_1=\frac{\pi H^*_+}{q_{1,+}},\qquad
+ f_0=\frac{(1-\pi)H^*_+}{q_{0,+}} .
+\]
+Then $0<\pi<1$, both faces are positive, and both budgets \eqref{eq:budget} hold at the indexed
+allocation, hence also \eqref{eq:mean}. For a book with share $p$ at date $1$, formula \eqref{eq:AT} gives
+\[
+ A(p)=\kr(1-\beta r)+\kv\bigl[1-(1+r)p\bigr].
+\]
+It is strictly decreasing in $p$, and $A(0)>0$. It has a zero strictly inside $[0,s_{\max}]$ exactly when
+$A(s_{\max})<0$, which is $r>r_*(s_{\max})$. To first order in $\delta$ the differences
+$\varrho-Q_0$ and $Q_1-\varrho$ are positive multiples of $A(0)$ and $-A(1)$, so $\varrho$ lies between
+$Q_0$ and $Q_1$ for small $\delta\neq0$, and $\pi$ converges to the zero of $A$. The book therefore has
+shares inside $\PP$ with slack in the face and asset limits. If $A(s_{\max})>0$, then $A>0$ on
+$[0,s_{\max}]$ and Theorem~\ref{thm:local} gives a positive coefficient.
+\end{proof}
+
+When the whole issue can be placed at date $1$, the threshold is $r_*(1)=.7381$ in the benchmark. With a
+cap of $.97$ on the later share it is $.7531$. If $s_{\max}\le\beta/(1+\beta)$ the threshold is at least
+$1/\beta$, so no reversal with a positive discounted cost can be spanned; for instance a face limit that
+allows $s_{\max}=.03233$ gives a threshold of $1.3968$. At $r=.9$ and a loose face limit we computed the
+exact book for shocks of up to four points of output: at four points the later share is $.69120$ and the
+two faces are $.17987$ and $.43298$ of output, and an interval computation verifies positive residual
+bills and the par limit with 92 percent protection (Appendix~\ref{app:replication}). At $r=.5$ exact
+spanning fails. A single payment at the date of the reversal then still recovers 87.15 percent, against
+67.57 percent for a payment at year 29.
+
+For a general profile with positive discounted spending $S=\sum_t\beta^ta_t$, the local test is whether
+the scores
+\begin{equation}\label{eq:score}
+ \kr\,S+\kv\,a_j
+\end{equation}
+take both signs on dates that can be financed. A present value is not enough for this. The profiles
+$(1,0,0)$ and $(1,-3,3/\beta)$ have the same initial change and the same discounted cost; the first has no
+pair of dates with scores of opposite sign and the second has one. The proposition concerns a reversal
+that is known and priced at the news date. It does not apply to an announcement that a later government
+may abandon.
+
+\subsection{The two largest spending episodes}
+The threshold $.738$ is for a two-date profile. It cannot be compared with a fall from peak to trough many
+years after the news. We therefore apply the test \eqref{eq:score} directly. Following the narrative of
+Ramey (2016) we date the two mobilizations at 1940Q2 and 1950Q3, form annual averages of government
+purchases relative to potential GDP for the eight years that follow, and measure them against a baseline
+without mobilization, the average of the four quarters before the event.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Eight-year spending paths, relative to the four quarters before the event}\label{tab:episodes}
+\begin{tabular}{lrrrr}
+\toprule
+Episode & Share before & Peak above base & Lowest after peak & Fall from peak\\
+ & (percent) & (points) & (points above base) & (percent of the rise)\\
+\midrule
+Second World War & 12.63 & 48.20 & 2.77 & 94.25\\
+Korean War & 16.98 & 8.79 & 5.17 & 41.15\\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Shares and points are in percent of potential GDP. Data: Ramey and Zubairy
+(2018).\par}
+\end{table}
+
+After the Second World War purchases fell by 94 percent of their rise. This is not a reversal in the sense
+of the proposition: the lowest level after the peak is still 2.77 points above the base, and all scores
+\eqref{eq:score} are positive. We repeated the test for windows of six, eight and ten years, for three
+baselines (the mean of the previous four quarters, of the previous eight, and a linear trend fitted to the
+previous twenty) and for actual instead of potential GDP in the denominator. None of the 36 variants has
+scores of both signs. With actual GDP in the denominator some variants show purchases below the base after
+the Second World War, by at most 1.06 points, far too little. For the eight-year windows of
+Table~\ref{tab:episodes}, the baseline would have to be higher by 21.54 points of potential GDP for the
+Second World War and by 5.58 points for the Korean War before the lowest score reaches zero. The share of
+federal defence purchases in GDP (Bureau of Economic Analysis) tells the same story: 43.3 percent in 1944
+and 7.6 percent in 1948, against 1.8 percent in 1939; and 15.7 percent in 1953 and 12.2 percent in 1956,
+against 8.2 percent in 1949.
+
+The narrative records a negative revision at the surrender of Japan in 1945Q3, of about $-\$41$ billion,
+and at the Korean truce in 1953Q3, of about $-\$11.7$ billion (Ramey 2016, pp.~47 and 63). In the data
+these are $-21.95$ and $-3.13$ percent of lagged potential GDP. Part of the decline had been expected, but
+a cut that is news at its own date cannot serve as a hedge written at the original mobilization. These
+are screens on realized paths. They do not identify what investors expected at the start, and they do not
+rule out other beliefs. They show that neither episode is evidence of exact spanning.
+
+\section{When the whole book cannot be placed after the shock}\label{sec:limits}
+\subsection{The limits in a two-period menu}
+With payment dates $0$ and $1$, the share of date $1$ is bounded by
+\begin{equation}\label{eq:smax}
+ s_{\max}=\min\Bigl\{1,\ \frac{F/(cH)-1}{\beta^{-1}-1},\ \frac{\beta}{\eta}\Bigl(1+\frac{M}{cH}\Bigr)\Bigr\},
+\end{equation}
+where the last term is absent if $\eta=0$. By Theorem~\ref{thm:local} the best share is $0$ or
+$s_{\max}$. The two-period bond recovers nearly half of the loss from a one-year pulse only if nearly the
+whole issue can be placed after the episode. That needs room for $3.09$ percent more face than the
+existing debt at $\beta=.97$, which is $1.86$ percent of output in the benchmark, and it needs
+$\eta\le\beta(1+M/(cH))$. These are requirements of the model and not measurements of a statutory limit.
+
+With 92 percent protection and no public assets the two-period book fits. Among limits that allow it, the
+best book of up to 30 periods recovers between 47.86 and 48.37 percent for a one-year pulse: the upper
+number drops the limits and the lower one uses the two-period book. If the face limit allows only 0.1
+percent more face than the existing debt, the two-period menu recovers 1.74 percent. Full protection with
+no assets cuts the share from 47.86 to 46.63 percent. For a six-year pulse and a ceiling of seven periods,
+the shares are 12.64 percent at 25 percent protection, 11.36 percent at 92 percent, and 10.39 percent at
+full protection with no assets; allowing assets of 1 percent of the debt raises the last number to 10.50
+percent. These numbers come from an enumeration of the vertices of $\PP$. They are small changes, and we do
+not present them as material effects of policy.
+
+\subsection{A floor at every maturity ceiling}
+Theorem~\ref{thm:local} holds the horizon $J$ fixed as $\delta$ goes to zero. One might think that a very
+long book escapes the loss, because the price of a distant claim can be moved at little cost. With
+protection and a bound on assets it cannot.
+
+\begin{proposition}[Floor from face, protection and bounded assets]\label{prop:floor}
+Let $\nu=1$, let $a_j\in[0,1]$ with $\sum_j\beta^ja_j>0$, let $\eta>0$, and replace the face limit by the
+weaker condition $\sum_j\beta^{j/2}f_j\le F$. Put $\BB=(1-\beta)^{-1}+M/c$. There is a constant $C>0$,
+depending on the economy without news, on the profile and on $F$, such that for all sufficiently small
+$\delta>0$ and every horizon $J$, finite or infinite,
+\[
+ V^I(\delta)-V^O_J(\delta)\ \ge\ C\,\max\Bigl\{\delta^2\beta^{J},\ \min\Bigl\{\delta^2,\
+ \frac{\eta\,\delta}{\BB}\Bigr\}\Bigr\}.
+\]
+When the limits are slack for a book of bills, bills give a loss of order $\delta^2$.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:floor}. The idea is as follows. A plan with a small loss must stay close
+to the indexed plan at every date whose discount weight is large relative to the loss. At those dates the
+prices of the book cannot move much, and the face limit bounds what a small price change is worth. Payments
+beyond those dates could in principle be repriced freely, since consumption far in the future has little
+weight in welfare. But a protected payment is still on the books at the last of the near dates, in the
+same state, and there its value is bounded by the surpluses plus the asset bound $M$. So neither the near
+part nor the far part of the book can supply the transfer that indexing would.
+
+For fixed $\eta>0$ and finite $M$ the floor is of order $\delta^2$, uniformly in $J$. The proposition is a
+statement about rates. It gives no coefficient, and it does not say that maturity has no value: the
+coefficient can fall, as in Theorem~\ref{thm:local}. The term $\eta\delta/\BB$ equals
+$\eta\delta(1-\beta)/(1+(1-\beta)M/c)$, so when $M/c$ is small relative to $(1-\beta)^{-1}$ the exact size
+of $M$ matters little. The proposition does not explain the 47.86 percent of the pulse: at a fixed short
+horizon the limits enter through $\PP$. Appendix~\ref{app:sharp} states sharper rates, including the case in
+which protection and asset capacity vanish together.
+
+The two limits are stated separately because actual rules count the two sides of the balance sheet
+differently. The debt limit of the United States is on the face amount of obligations, with discount
+obligations counted at their accreted value (31 U.S.C. 3101). Government debt in the sense of the
+Maastricht criteria is the face value of consolidated gross liabilities (Eurostat). Neither is a limit on
+the market value of the whole book net of assets. During the debt-limit episode of 2023 the Treasury ran
+down its cash, to \$22.9 billion on 1 June, and an exchange of \$1.88 billion of securities with the
+Federal Financing Bank on 25 May changed which obligations counted. The authority to invest operating cash
+is restricted to a list of instruments (31 U.S.C. 323). These facts motivate a face limit and a separate
+asset limit. They do not make a statute into a constraint of the model.
+
+\section{Computations at finite shock size}\label{sec:finite}
+The formula is a limit for small shocks. This section reports computations at finite size, with the
+benchmark of Section~\ref{sec:model}, a limit of $1.50$ times output on original face and on the par value
+of continuing debt, protection of 25 percent and no public assets.
+
+\subsection{The estimated path}
+We take the baseline path of Section~\ref{sec:emp}: the first two annual coefficients, the peak, the fitted
+decline, and zero after year 39, where the path is below $10^{-9}$ of its peak.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Bounds at finite shock size on the estimated path (log bp)}\label{tab:finite}
+\begin{tabular}{lrr}
+\toprule
+Peak response of purchases & Loss under bills & Gain from maturities up to 30 years\\
+\midrule
+0.349 point (news of one percent) & .000589004 & $[.0000505579,\ .0000505597]$\\
+1.000 point & .004843958 & $[.0004157927,\ .0004157946]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the estimated size the best book of up to 30 years recovers between 8.58364 and 8.58392 percent. The
+intervals are bounds over all positive books and not only over single dates. The lower bound on the loss
+of ordinary books uses the following fact. For a positive book, $H_-/H_+$ is a weighted average of the
+ratios of the two states' prices, so at some payment date $j$
+\begin{equation}\label{eq:necessary}
+ c_{j,-}H_-\le c_{j,+}H_+ .
+\end{equation}
+For each $j$ the program bounds the loss of every plan that satisfies \eqref{eq:necessary} and
+\eqref{eq:mean}, without the face and asset limits, and takes the smallest of the 30 bounds. The upper
+bound is the loss of an exactly funded zero at year 29 that respects all the limits; its smallest residual
+bill is above 22.7 percent of output at the estimated size. All bounds are computed in decimal interval
+arithmetic with outward rounding (Appendix~\ref{app:certificate}). With 92 percent protection the zero at
+year 29 violates the asset limit. The lower bound does not use that limit, and bills remain feasible, so
+the gain is still at most $.0000505597$; we do not claim a positive gain under the tighter rule.
+
+\subsection{Pulse and permanent news}
+Table~\ref{tab:pulse} compares a one-year pulse with permanent news at three sizes.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Gain from indexing, and the part of it that maturity recovers (log bp)}\label{tab:pulse}
+\begin{tabular}{llrrr}
+\toprule
+ & & Loss with & Loss with maturities & Gain from\\
+News & Size & bills only & up to 30 periods & maturity\\
+\midrule
+One period & 1 point & .000771 & .000398 & .000373\\
+ & 3 points & .006942 & .003584 & .003358\\
+ & 6 points & .027778 & .014348 & .013429\\[.3ex]
+Permanent & 1 point & .45733 & .45275 & .00458\\
+ & 3 points & 3.74573 & 3.70438 & .04135\\
+ & 6 points & 9.77655 & 9.60997 & .16659\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At three points, maturity recovers 48.37 percent of the loss for the pulse and 1.10 percent for permanent
+news. Indexing a permanent shock of three points is worth 3.70 log basis points even after the best use of
+maturity; for the pulse it is worth .0036. If the two are compared at equal discounted spending, a pulse of
+three points against permanent news of $0.09$ point, the gains from indexing nearly coincide (.003584 and
+.003667), while the shares remain 48.37 and 1.00 percent. The large difference in the table is therefore a
+difference at equal impact and not at equal total spending.
+
+The permanent rows do not scale with the square of the size. The reason is the requirement that indexed
+payments be nonnegative. For permanent news above 2.075 points the unrestricted indexed plan would need a
+negative payment in the high-spending state. The restricted plan then sets the discounted surpluses of that
+state to zero. Relative to unrestricted indexing this costs .37409 log basis point at three points and
+6.75490 at six. Adding these back, the losses are 9.008 and 36.146 times the loss at one point, close to 9
+and 36.
+
+At 25 percent protection the numbers of Table~\ref{tab:pulse} hold for every $M\ge0$, because the lower
+bounds do not use the asset limit and the books that attain the upper bounds keep positive residual bills,
+above 18 percent of output. At 92 percent protection the asset limit matters, and its effect can be signed
+but is small (Appendix~\ref{app:certificate}).
+
+\section{Conclusion}
+In this economy the buildup and the persistence of measured spending responses make ordinary maturity a
+weak hedge: a positive book of up to 30 years recovers less than a tenth of what is lost with bills. A
+one-year pulse shows why the date of a payment relative to the episode matters, but its share of 48 percent
+is no guide to persistent news, and its welfare value is very small. An anticipated and priced reversal is
+different, and above a threshold it can be hedged exactly with two positive maturities; the two largest
+spending episodes in the sample do not supply an example. With protected payments and bounded assets, no
+maturity ceiling removes the loss.
+
+\section{How this work was carried out}\label{sec:ai}
+
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2
+(OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The
+Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results
+to pursue and set the standards of verification. Under that direction the AI systems were used to derive
+and check the proofs, to write the programs, to run the computations and to draft the text. The author is
+responsible for the content and for any errors. The results have not yet been peer reviewed.
+
+Status of the claims. The statements of Theorem~\ref{thm:local} and of Proposition~\ref{prop:reversal}, the
+set $\PP$ and the bound \eqref{eq:smax} were derived again by hand in a separate AI-assisted reading, which
+found no error in them. In the proof of Theorem~\ref{thm:local}, Steps 1 to 3 and 6 are complete; Steps 4
+and 5, which pass from the linear restriction to the exact problem, are outlines. A program written
+independently of the programs of the first draft solves the exact problems with bills, with one later zero
+and with books in fixed proportions in 50-digit arithmetic, by two separate methods, and confirms the
+formula in the limit and every number of Table~\ref{tab:pulse} for the books it
+covers (bills and a zero at year 29). The same program recomputes every number that comes from the formula,
+estimates the local projections again from the data file, repeats the tests on the two episodes and runs a
+bootstrap of its own with other random numbers; all its checks pass (Appendix~\ref{app:replication}). The
+programs of the first draft were run again and reproduce their saved outputs. The interval bounds of
+Section~\ref{sec:finite} and of Appendix~\ref{app:certificate} come from those programs; their logic was
+read, but they were not derived again line by line. The proof of Proposition~\ref{prop:floor} was read and
+written out again step by step; its constants are not tracked. The statements of Appendix~\ref{app:sharp}
+are given with outlines of proof; these were read for their structure, and their estimates were not
+expanded. The reading corrected the first date of the estimation sample, the authorship of the
+news narrative, and the description of the United States debt limit; it named the years of the Korean
+figures, removed one figure on Treasury cash needs for which no source was found, and added the comparison
+with the measured shares of Berndt, Lustig and Yeltekin (2012). Each reference was checked against the
+record of its publisher or registry.
+
+Six limits should be kept in mind. First, the results are for one economy: log consumption, linear
+production, a proportional labour tax, real debt, commitment, two equally likely states and a single date
+of news. Second, the formula is local, and the passage to the exact problem is proved only in outline;
+the exact computations cover particular books and sizes. Third, the calibration translates a reduced-form
+response of purchases into the model. It is not a causal estimate of welfare, it depends on the geometric
+extension of the estimated path, and the shares depend on preferences. Fourth, the tests on the two wars
+use realized paths against assumed baselines; they do not identify beliefs at the date of mobilization.
+Fifth, the floor is a rate with an unknown constant, and the sharper rates of Appendix~\ref{app:sharp} rest
+on outlines. Sixth, the face, protection and asset limits are constraints of the model, motivated by
+actual rules but not measured from them.
+
+\appendix
+\section{Empirical details}\label{app:emp}
+\emph{Data.} The file \texttt{rzdatnew.csv} is part of the archive of data and programs that Ramey and
+Zubairy post with their paper at \url{https://valerieramey.stanford.edu/research}. Their program
+\texttt{figure\_irfs\_multipliers.m} scales nominal news by the lagged GDP deflator times lagged potential
+real GDP and uses four lags; we follow that scaling. Our projections are not intended to reproduce a
+published multiplier.
+
+\emph{Projections.} Let $X_t$ contain a constant, scaled news at $t$, and four lags each of scaled news,
+of real purchases over potential GDP and of real GDP over potential GDP. For each $h=0,\dots,39$ we regress
+purchases over potential GDP at $t+h$ on $X_t$ by least squares, on the common set of origins. The forty
+coefficients on current news are averaged in consecutive groups of four. The peak is the largest of the
+first four annual coefficients. The factor $\rho\in[0,1]$ minimizes the sum of squared differences between
+$\rho^k$ and the ratio of the response to its peak, for $k=0,\dots,4$ years after the peak. Values before
+the peak are kept. The fitted path continues with the factor $\rho$ for 180 years, far enough that the
+omitted discounted terms are negligible; the raw-path rows set the path to zero after year 9.
+
+\emph{Other specifications.} Table~\ref{tab:sens} lists them. The row without the war excludes an origin
+if any of its regressors or outcomes falls in 1939Q1 to 1946Q4. The sample from 1947 and the sample
+without the war are different historical samples, not independent instruments.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Other specifications, for a peak response of one point}\label{tab:sens}
+\begin{tabular}{lrrrr}
+\toprule
+Specification & Origins & Fitted $\rho$ & Share recovered & Gain (log bp)\\
+\midrule
+Baseline & 461 & .578 & 8.58 & .000416\\
+Sample from 1947 & 237 & .745 & 4.45 & .000372\\
+No window touching 1939--46 & 386 & .690 & 10.25 & .000517\\
+Eight lags & 457 & .537 & 9.01 & .000392\\
+Change in purchases over lagged potential GDP & 461 & .593 & 8.06 & .000392\\
+Eight annual bins instead of ten & 469 & .579 & 8.57 & .000416\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Two resampling exercises.} The bootstrap of Section~\ref{sec:emp} draws blocks of consecutive rows
+with replacement, joins them and cuts the sample at 461 rows; the starting points are all origins for
+which a whole block stays in the sample. The news unit stays at one percent of lagged nominal potential
+GDP, so the size of the response varies together with its shape. The 2.5 and 97.5 percentiles of the peak
+response are .1466 and .6669 point with blocks of 24 quarters and .1482 and .6624 with blocks of 40. A
+second exercise perturbs the point estimate with the regression's influence contributions, multiplied by a
+random sign that is common to all horizons of an origin and to blocks of 24 or 40 quarters, with 650
+draws. The central 80 percent of the draws gives a share of 6.55 to 10.85 percent with blocks of 24
+quarters and 6.87 to 11.90 percent with blocks of 40. Both exercises take the design and the way the path
+is formed as given. They do not correct for the classification of wars or for the exogeneity of the news.
+
+\emph{Episodes.} The 36 variants of Section~\ref{sec:reversal} combine two events, windows of 6, 8 and 10
+years, three baselines and two denominators. The dollar figures of the narrative are present values in
+dollars of the time. The defence share is the series A824RE1A156NBEA of the Bureau of Economic Analysis,
+taken from FRED. It is a check on the direction of the comparison and not a second instrument.
+
+\section{Proof of Proposition~\ref{prop:floor}}\label{app:floor}
+Throughout $\nu=1$, constants $C$ may change from line to line, and they depend only on the economy without
+news, the profile and $F$.
+
+\emph{The indexed plan and an energy inequality.} With $\nu=1$ the indexed plan is
+\[
+ n^*_{j,s}=\frac{g_{j,s}+\sqrt{g_{j,s}^2+4/k}}{2},
+\]
+with $k=k(\delta)$ as in the proof of Theorem~\ref{thm:local}. The function $\varphi(n;g)=\log(n-g)-kn^2/2$
+has second derivative at most $-k$ everywhere. For a plan that satisfies \eqref{eq:mean} with loss
+$L=V^I-V$, the identity \eqref{eq:lossid} therefore gives, globally and without any bound on consumption,
+\begin{equation}\label{eq:energy}
+ \tfrac12\sum_s\sum_{j\ge0}\beta^j\,(n_{j,s}-n^*_{j,s})^2\ \le\ \frac{2L}{k}.
+\end{equation}
+
+\emph{The transfer that is missing.} Write $q_{j,s}=1/c_{j,s}$ and $q^*_{j,s}=1/c^*_{j,s}=k\,n^*_{j,s}$.
+Since $n^*$ increases with $g$ and $a_j\ge0$, we have $q^*_{j,+}\ge q^*_{j,-}$ at every date. The
+surpluses move the other way:
+\[
+ \Lambda:=H^*_--H^*_+=\sum_{j\ge0}\beta^j\bigl[(n^*_{j,+})^2-(n^*_{j,-})^2\bigr]\ \ge\ C\,\delta\sum_j\beta^ja_j>0,
+\]
+because $\partial n^*/\partial g=n^*/(2n^*-g)$ is bounded above and away from zero near the economy without
+news. An ordinary book needs $H_+-H_-=\sum_jw_jf_j(q_{j,+}-q_{j,-})$. At the indexed plan the right side
+is nonnegative and the left side is $-\Lambda$. A candidate must make up the difference.
+
+\emph{The fiscal side.} By \eqref{eq:energy} and the Cauchy--Schwarz inequality,
+\[
+ |H_s-H^*_s|\le\sum_j\beta^j\bigl[2n^*_{j,s}|n_{j,s}-n^*_{j,s}|+(n_{j,s}-n^*_{j,s})^2\bigr]\le C(\sqrt L+L).
+\]
+This uses all dates and needs no information on consumption.
+
+\emph{The asset bound.} Suppose $L\le\varepsilon'\min\{\delta^2,\eta\delta/\BB\}$ for a small
+$\varepsilon'$. Choose the date $K$ with $\beta\varepsilon\,\eta\delta/\BB<\beta^K\le\varepsilon\,
+\eta\delta/\BB$, for a small $\varepsilon$ fixed below, or let $K$ be the last payment date if that is
+earlier. By \eqref{eq:energy}, at each date $j\le K$ the labour of the candidate differs from $n^*$ by at
+most $C\sqrt{L/\beta^j}\le C\sqrt{\varepsilon'/\varepsilon}$. For $\varepsilon'$ small relative to
+$\varepsilon$, consumption at these dates is at least $c/2$, and $|q_{j,s}-q^*_{j,s}|\le
+C\sqrt{L/\beta^j}$. With the face condition,
+\[
+ \sum_{j\le K}w_jf_j\,|q_{j,s}-q^*_{j,s}|\le C\sqrt L\sum_j\beta^{j/2}f_j\le CF\sqrt L .
+\]
+Hence $\sum_{j\le K}w_jf_j(q_{j,+}-q_{j,-})\ge-CF\sqrt L$. For the payments after $K$, consider a state $s$
+at date $K$. Every protected payment after $K$ is still outstanding. Its value in goods at date $K$ is
+part of $S_{K,s}$, and $S_{K,s}=R_{K,s}-D_{K,s}\le R_{K,s}+M$ with $R_{K,s}\le c_{K,s}/(1-\beta)$. Dividing
+by the protected share and converting to units of marginal utility at date $0$,
+\[
+ \sum_{j>K}w_jf_j\,q_{j,s}\ \le\ \frac{\beta^K}{\eta}\cdot\frac{S_{K,s}}{c_{K,s}}\ \le\
+ \frac{\beta^K}{\eta}\Bigl(\frac1{1-\beta}+\frac{M}{c_{K,s}}\Bigr)\ \le\ \frac{2\beta^K\BB}{\eta}\ \le\
+ 2\varepsilon\,\delta ,
+\]
+using $c_{K,s}\ge c/2$. This bounds the whole later part of the book in each state, without any
+assumption on consumption after $K$. Therefore
+\[
+ -\Lambda+C(\sqrt L+L)\ \ge\ H_+-H_-=\sum_jw_jf_j(q_{j,+}-q_{j,-})\ \ge\ -CF\sqrt L-2\varepsilon\,\delta .
+\]
+Since $\Lambda\ge C\delta$, choosing $\varepsilon$ small gives $\sqrt L\ge C\delta$, which contradicts
+$L\le\varepsilon'\delta^2$ for small $\varepsilon'$. So $L\ge C\min\{\delta^2,\eta\delta/\BB\}$.
+
+\emph{The maturity bound.} Let the last payment date be $J<\infty$ and suppose $L\le\varepsilon'\delta^2
+\beta^J$. Then by \eqref{eq:energy} the candidate is close to the indexed plan at every date up to $J$,
+consumption there is at least $c/2$, and $|q_{j,s}-q^*_{j,s}|\le C\sqrt{L/\beta^J}$. The book is funded,
+so $\sum_jw_jf_jq_{j,s}=H_s\le(1-\beta)^{-1}$ and hence $\sum_jw_jf_j\le C$. As before,
+$-\Lambda+C(\sqrt L+L)\ge-C\sqrt{L/\beta^J}$, so $L\ge C\delta^2\beta^J$.
+
+\emph{Bills.} Keep the indexed labour at date $0$ and set the bill face $b=H/\E_s(1/c^*_{0,s})$. In each
+state shift squared labour at every later date by the same amount so that the discounted surpluses equal
+$b/c^*_{0,s}$. The map from this shift to the surpluses is affine with a nonzero slope, so both budgets and
+\eqref{eq:mean} hold exactly. All choices are within $O(\delta)$ of the economy without news. By strict
+concavity the loss is $O(\delta^2)$, and there is no later original payment to protect. \qed
+
+\section{How the finite bounds are computed}\label{app:certificate}
+This appendix describes the interval computations of Section~\ref{sec:finite}. They are done by the
+programs of the replication package with $\nu=1$.
+
+\emph{Lower bounds.} Fix a payment date $i$. Dates other than $i$ with the same public purchases are
+grouped, keeping their discounted mean of squared labour; because $x\mapsto\log(\sqrt x-g)-x/2$ is
+concave, grouping can only raise welfare. On the estimated path all 40 dates are kept and only the
+stationary continuation is grouped. Let $x_{s,t}$ be labour in group $t$ with weight $\omega_t$. The
+program bounds from below the loss $L(x)$ against the unrestricted indexed plan subject to
+$G_i(x)=c_{-,i}H_--c_{+,i}H_+\le0$ and \eqref{eq:mean}. A feasible bill gives an upper bound $U$ on the
+loss, and \eqref{eq:energy} puts every plan that could do better inside the box
+$|x_{s,t}-x^*_{s,t}|\le\sqrt{4U/(k\omega_t)}$; the program verifies that consumption is positive on the
+box. For multipliers $\lambda\ge0$ and $\mu$ the function $L+\lambda G_i+\mu(\bar H-H)$ is shown to be
+convex on the box: in the coordinates $\sqrt{\omega_t}\,x_{s,t}$ the Hessian of $L$ is diagonal with
+entries $(k+c_{s,t}^{-2})/2$, that of the funding term is $-\mu I$, and that of each branch of $G_i$ has
+its only off-diagonal entries in the row and column of $i$, so that positivity follows from a bound on a
+Schur complement. The tangent at an anchor point is then a lower bound on the box, and its smallest value
+over the corners bounds the loss of every feasible plan. The anchor comes from a numerical solver, but the
+bound does not depend on the solver having found an optimum.
+
+\emph{Upper bounds.} For one zero at date $i$, hold consumption at $i$ in the two states near the
+numerical solution, set $H_s=2Hc_{-s,i}/(c_{-,i}+c_{+,i})$, where $-s$ is the other state, and solve the
+squared labour of one other group in each state to meet these values exactly. The face is
+$c_{-,i}H_-/\beta^i$. The residual bills follow from the recursion
+$R_j=c_j(1-n_j^2)+\beta(c_j/c_{j+1})R_{j+1}$ for the value of the remaining surpluses, less the protected
+payments. The program checks the face, par and asset limits at every date until only a stationary rollover
+remains.
+
+\emph{Indexed plans with nonnegative payments.} Nonnegative payments imply $H_\pm\ge0$. For permanent news
+the best plan has labour constant by state. It is the unrestricted plan if that has $H_+\ge0$, and
+otherwise the plan with $H_+=0$ and $H_-=2H$, that is, labour equal to one in the high state and
+$\sqrt{1-2(1-\beta)H}$ in the low state. The restriction first binds at a size of
+$\bigl[1-g-n_-(n_--g)\bigr]/(1+n_-)$ with $n_-=\sqrt{1-2(1-\beta)H}$, which is 2.075 points of output. In
+the computations both state payments are counted against the face limit at issue. Counting only the state
+that pays gives the same feasible cash flows: a pair of contingent payments can be split into a bill equal
+to the smaller one and a contingent payment in the other state.
+
+\emph{Asset capacity at 92 percent protection.} With 92 percent protection the asset limit binds. For
+permanent news of three points the programs bound the change in the best ordinary welfare, over all books,
+when the asset limit is raised (Table~\ref{tab:signed}). The lower ends are positive, so the effect is
+signed; it is small. The method is the tangent bound above at every date, strengthened at the last date by
+strong convexity, together with the bound $f_J\le(R_{J,s}+M)/\eta$ on the last payment that the asset
+limit implies. We do not sign the effect between the two small limits with a ceiling of 30 periods.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Raising the asset limit at 92 percent protection, permanent news of three points}\label{tab:signed}
+\begin{tabular}{rrrc}
+\toprule
+Maturity ceiling & Lower $M$ & Higher $M$ & Increase in ordinary welfare (log bp)\\
+ & (share of output) & (share of output) & \\
+\midrule
+4 periods & .003404 & .006807 & $9.49\times10^{-7}$ to $.000966$\\
+30 periods & .006807 & .76 & $.000927$ to $.03854$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sharper rates: statements with outlines of proof}\label{app:sharp}
+This appendix states two refinements of Proposition~\ref{prop:floor}. The arguments are outlines; see
+Section~\ref{sec:ai} for their status. Throughout $\nu=1$, the news is a pulse or another transitory
+nonnegative profile, the original book consists of positive zeros with a bound $F$ on total face that
+leaves slack for a book of bills, and the limit on continuing par is generous. Write $\theta=\beta^J$ for
+the weight of the last payment date, $m=M/c$, $\Delta_q=q^*_{0,+}-q^*_{0,-}=O(\delta)$ for the difference
+of the two states' prices at the news date and $\bar q=\E_sq^*_{0,s}$ for their mean. Let $\ell_{j,s}$ be
+the pointwise loss of \eqref{eq:lossid}. If consumption in a cell is below half its indexed value, then for
+fixed positive constants $\ell_{j,s}\ge b_1$ and $\ell_{j,s}\ge\log(c^*_{j,s}/c_{j,s})-C$; the first
+follows from strict concavity and the second from the logarithm and the boundedness of labour there.
+Together, $\ell_{j,s}\ge b_2[1+\log(c^*_{j,s}/c_{j,s})]$ in such a cell.
+
+\subsection{The joint rate with positive asset capacity}
+\emph{Statement.} Suppose $M$ lies in a compact interval of positive numbers. Then the loss is of order
+\begin{equation}\label{eq:joint}
+ \min\Bigl\{\delta^2,\ \frac{\eta\delta}{\BB}+\theta\bigl[1+\log_+(\delta/\theta)\bigr]\Bigr\}.
+\end{equation}
+The constants need not be uniform as $M$ tends to zero or as $F$ approaches the face of the bill book.
+
+\emph{Lower bound (outline).} The asset term is Proposition~\ref{prop:floor}. For the maturity term,
+suppose the loss is too small to be of order $\delta^2$. Cells with consumption at least half the indexed
+value supply at most $CF\sqrt L$ of the missing transfer, as in Appendix~\ref{app:floor}. The rest must
+come from cells of the low-spending state with smaller consumption. One of them must have
+$w_j/c_{j,s}\ge C\delta/F$ with $w_j=\beta^j\ge\theta$, since otherwise the sum over the faces cannot be of
+order $\delta$. Its pointwise loss is at least $b_2[1+\log(c^*/c)]$, and multiplying by $w_j$ bounds the
+loss below by a constant times $w_j[1+\log_+(\delta/w_j)]$, which is nondecreasing in $w_j$.
+
+\emph{Upper bound (outline).} Bills handle horizons at which $\theta$ is not small relative to $\delta$.
+At longer horizons use a bill and a small positive face $\phi$ at the last date, of which $\eta\phi$ stays
+in place. The high-spending state keeps its indexed continuation consumption $c$. Let $x$ be the additional
+value, in units of marginal utility at the news date, that the far zero must have in the low-spending
+state, on top of its common value $\theta\phi/c$. At the last date choose consumption
+$\theta\phi/(\theta\phi/c+x)$ in the low state. At the earlier dates of the low state, from the third on,
+choose
+\[
+ c_j=\min\Bigl\{c,\ \frac{\bar M\beta^j}{\eta(\theta\phi/c+x)}\Bigr\},\qquad 0<\bar M<M,
+\]
+so that the protected claim is worth at most $\bar M$ at every such date; at the last date protection
+requires only $\eta\phi\le\bar M$. Consumption starts to fall at a weight of order $\eta\delta/\bar M$ and
+then falls geometrically, so the loss before the last date is a discounted sum of terms that grow linearly
+in the distance from that start, which is $O(\eta\delta/\bar M)$. The loss at the last date is
+$O(\theta[1+\log_+(\delta/\theta)])$. For exact funding, let $P(x)$ be the discounted fall of squared
+labour in the low state on these dates, and add $P(x)/(2\beta)$ to squared labour at date 1 in both states,
+which keeps the mean. The bill face is $b=(H-\theta\phi/c-x/2)/\bar q>0$, and the difference of the two
+budgets is the equation $x=\Lambda+P(x)+b\,\Delta_q$. Its right side exceeds the left at $x=\Lambda$ and
+falls short of it at $x=C\delta$ for a large fixed $C$, because $P(x)\le C'[\eta(x+\theta)/\bar M+\theta]$
+and $b\,\Delta_q=O(\delta)$; continuity gives a root. The common adjustment at date 1 costs $O(P(x)^2)$.
+The residual bills never fall below $-M$, and since $0<n<1$ in the construction, positive bills are
+bounded, so a generous par limit holds. Taking the better of this plan and bills gives \eqref{eq:joint}.
+
+\subsection{Vanishing protection and asset capacity}
+\begin{proposition}[Zero-asset boundary; outline of proof]\label{prop:zero}
+Let the news be transitory, the horizon unrestricted and the limit on continuing par generous. Uniformly
+for small $\delta>0$, small $\eta>0$ and $m=M/c\in[0,1]$, the smallest loss is of order
+\[
+ \min\Bigl\{\delta^2,\ \eta\delta\Bigl[1+\log\frac1{\max\{\eta,m\}}\Bigr]\Bigr\},
+\]
+with constants that depend on the economy without news and on the face room. A zero asset limit is
+allowed.
+\end{proposition}
+
+\emph{Lower bound (outline).} Assume $L<c_1\delta^2$ for a small $c_1$. Choose $K\ge1$ with
+$\beta\epsilon\eta\delta<w_K\le\epsilon\eta\delta$. By the fiscal bound of Appendix~\ref{app:floor} the
+book must still supply at least $\Lambda/2$. Cells $j\le K$ with consumption at least half the indexed
+value supply at most $C\sqrt L$. So, for a fixed $b>0$, either the cells $j\le K$ with smaller consumption
+carry value at least $b\delta$, or the payments after $K$ do, in one of the states. In the first case some
+such cell has $w_j/c_{j,s}\ge b\delta/(2F)$, and its pointwise loss gives $L\ge
+C_1w_j[1+\log_+(\delta/w_j)]$; since $w_j\ge w_K>\beta\epsilon\eta\delta$ this is at least
+$C_2\eta\delta[1+\log(1/\eta)]$. In the second case the protected part gives
+$S_K/c_K\ge b\eta\delta/(2w_K)\ge b/(2\epsilon)$. Choose $\epsilon$ so that
+$b/(2\epsilon)-(1-\beta)^{-1}\ge8$. Then $S_K/c_K\le(1-\beta)^{-1}+M/c_K$ forces $c_K\le M/8$, which is
+impossible for $M=0$; otherwise the pointwise bounds at $K$ give $L\ge C_3\eta\delta[1+\log(1/m)]$. The
+smaller of the two cases, together with the case $L\ge c_1\delta^2$, is the lower bound.
+
+\emph{Upper bound (outline).} Use the construction of the previous subsection: a bill and one distant zero
+of face $\phi>0$, smaller than the spare face and than $c/4$, with the common labour adjustment at date
+1. Write $\tau=\theta\phi/c+x$ for the value of the far zero in the low state. For $x\in[\Lambda,C\delta]$
+consumption at the last date in the low state is $\theta\phi/\tau\le c$. All labour stays below a constant
+$n_{\max}<1$, so the remaining surpluses are at least $h_{\min}=(1-n_{\max}^2)/(1-\beta)>0$ in units of
+marginal utility at every date. The bill $b(x)=(H-\theta\phi/c-x/2)/\bar q$ is positive and keeps face
+slack. The paths below give $P(x)\le C_4K_0\eta\delta$ for a fixed $K_0$; choosing $K_0$ large and then
+$\eta$ small so that $C_4K_0\eta<1/2$, the equation $x=\Lambda+P(x)+b(x)\Delta_q$ has a root in
+$[\Lambda,C\delta]$.
+
+If $m\le\eta$, choose the maturity with $\theta\in[\beta K_0\eta\delta,K_0\eta\delta]$ and change only the
+last low-state consumption, apart from the common adjustment. At every earlier date the protected claim is
+worth at most $\eta\tau/\theta\le\eta\phi/c+C/(\beta K_0)$ in units of marginal utility, less than
+$h_{\min}$ for large $K_0$ and small $\eta$, so all residual bills are nonnegative. The loss at the last
+date is $O(\theta[1+\log_+(\delta/\theta)])=O(\eta\delta[1+\log(1/\eta)])$.
+
+If $m\ge\eta$, let $K$ be the first date with $w_K<K_0\eta\delta$ and choose the maturity $j_N>K$ with
+$\theta\in[\beta(\eta\delta)^2,(\eta\delta)^2]$. From $K$ to $j_N-1$ set low-state consumption to
+$\min\{c,Mw_j/(2\eta\tau)\}$. Before $K$ the protected claim is worth at most $\eta\tau/(K_0\eta\delta)$,
+less than $h_{\min}$ for large $K_0$. From $K$ on it is worth at most $M/2$ in goods, and at maturity it
+is $\eta\phi\le M/2$. The high state stays at reference consumption and meets the same limit. The changed
+dates have total weight at most $K_0\eta\delta/(1-\beta)$, which gives the bound on $P(x)$. For
+$j=K+r<j_N$, $\log(c/c_j)\le C_5+\log(1/m)+r|\log\beta|$, and summing the geometric series gives a loss of
+$O(\eta\delta[1+\log(1/m)])$; the loss at the maturity date is $O(\eta\delta)$ with this choice of
+$\theta$. Positive residual bills are bounded by $\sup_jc_j/(1-\beta)$, so a generous par limit holds. In
+both cases take the better of this plan and bills.
+
+\subsection{Two qualifications}
+The results are for real debt. A nominal bond is a different object: if monetary policy can choose the
+price level by state at the payment date without a direct real cost, a protected nominal face can deliver
+different real values in the two states while being paid in full in currency. The floor therefore cannot be
+read off the nominal text of a debt contract without a model of prices. The results are also for log
+consumption and quadratic disutility of labour. With other preferences the direction in which the
+surpluses and the prices of the book move with spending has to be checked; the argument uses that they
+move in opposite directions.
+
+\section{Replication}\label{app:replication}
+The repository \url{https://github.com/tatashbar/debt-maturity-fiscal-news-insurance} contains the paper,
+the programs and the saved outputs.
+
+\emph{The independent program.} \texttt{code/independent\_checks.py} uses none of the programs of the first
+draft. It computes the economy without news and the constants; every number of
+Sections~\ref{sec:emp} to~\ref{sec:limits} that comes from the formula; the exact optima of the nonlinear
+problems for an indexed book, for bills, for one later zero and for books of two and three dates in fixed
+proportions, in 50-digit arithmetic, by a solver for all first-order conditions and by a second solver
+that eliminates the dates without a payment; the exact two-date books of Proposition~\ref{prop:reversal};
+the vertices of $\PP$, with a random search over feasible books as a cross-check; the local projections,
+the fitted paths and Table~\ref{tab:sens} from the data file; a pairs bootstrap with its own random
+numbers; and the tests on the two episodes. For the estimated path at the two sizes of
+Table~\ref{tab:finite} its exact losses under bills agree with the table to the printed digits, and its
+exact gains from a zero at year 29 lie inside the certified intervals. Its bootstrap intervals for the
+share are 3.1 to 18.1 percent with blocks of 24 quarters and 2.9 to 17.9 percent with blocks of 40, close to those of the paper, as they should be with
+other random numbers. All its checks pass.
+
+\emph{The programs of the first draft.} \texttt{code/replication/verify\_all.py} runs the calibration, the
+two resampling exercises, the episode tests, the vertex enumeration in rational arithmetic, the exact
+reversal books, the interval bounds of Tables~\ref{tab:finite}, \ref{tab:pulse} and~\ref{tab:signed} and
+60 bounds by maturity on the estimated path, and compares the results with the saved outputs. All stages
+reproduce. The comparisons were made independent of line endings, so that they also run on Windows.
+
+\emph{Data.} The repository does not redistribute the data file of Ramey and Zubairy. In the folder
+\texttt{code/replication}, the program \texttt{fetch\_rz.py} downloads the authors' archive from the link
+on their page, extracts
+\texttt{rzdatnew.csv} and checks its SHA-256, which is
+\begin{center}
+{\small\texttt{433ba651f862ec40c5ebee3a533dbd93e2a91011c27fa3e486b4644b9be2d8af}.}
+\end{center}
+The defence share series of the
+Bureau of Economic Analysis is included.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{amss} Aiyagari, S. R., A. Marcet, T. J. Sargent, and J. Sepp\"al\"a (2002). Optimal taxation
+without state-contingent debt. \emph{Journal of Political Economy} 110(6), 1220--1254.
+\url{https://doi.org/10.1086/343744}
+\bibitem{angeletos} Angeletos, G.-M. (2002). Fiscal policy with noncontingent debt and the optimal maturity
+structure. \emph{Quarterly Journal of Economics} 117(3), 1105--1131.
+\url{https://doi.org/10.1162/003355302760193977}
+\bibitem{barro} Barro, R. J. (1979). On the determination of the public debt. \emph{Journal of Political
+Economy} 87(5), 940--971. \url{https://doi.org/10.1086/260807}
+\bibitem{bly} Berndt, A., H. Lustig, and \c{S}. Yeltekin (2012). How does the US government finance fiscal
+shocks? \emph{American Economic Journal: Macroeconomics} 4(1), 69--104.
+\url{https://doi.org/10.1257/mac.4.1.69}
+\bibitem{begs} Bhandari, A., D. Evans, M. Golosov, and T. J. Sargent (2017). Fiscal policy and debt
+management with incomplete markets. \emph{Quarterly Journal of Economics} 132(2), 617--663.
+\url{https://doi.org/10.1093/qje/qjw041}
+\bibitem{bohn} Bohn, H. (1990). Tax smoothing with financial instruments. \emph{American Economic Review}
+80(5), 1217--1230.
+\bibitem{buera} Buera, F., and J. P. Nicolini (2004). Optimal maturity of government debt without state
+contingent bonds. \emph{Journal of Monetary Economics} 51(3), 531--554.
+\url{https://doi.org/10.1016/j.jmoneco.2003.06.002}
+\bibitem{bea} Bureau of Economic Analysis. Shares of gross domestic product: government consumption
+expenditures and gross investment: federal: national defense. Series A824RE1A156NBEA, retrieved from FRED,
+Federal Reserve Bank of St.\ Louis. \url{https://fred.stlouisfed.org/series/A824RE1A156NBEA}
+\bibitem{cck} Chari, V. V., L. J. Christiano, and P. J. Kehoe (1994). Optimal fiscal policy in a business
+cycle model. \emph{Journal of Political Economy} 102(4), 617--652. \url{https://doi.org/10.1086/261949}
+\bibitem{dny} Debortoli, D., R. Nunes, and P. Yared (2017). Optimal time-consistent government debt
+maturity. \emph{Quarterly Journal of Economics} 132(1), 55--102. \url{https://doi.org/10.1093/qje/qjw038}
+\bibitem{eurostat} Eurostat. Glossary: Government gross debt. Statistics Explained.
+\url{https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Government_gross_debt}
+\bibitem{fms08} Faraglia, E., A. Marcet, and A. Scott (2008). Fiscal insurance and debt management in OECD
+economies. \emph{Economic Journal} 118(527), 363--386.
+\url{https://doi.org/10.1111/j.1468-0297.2007.02125.x}
+\bibitem{fms10} Faraglia, E., A. Marcet, and A. Scott (2010). In search of a theory of debt management.
+\emph{Journal of Monetary Economics} 57(7), 821--836. \url{https://doi.org/10.1016/j.jmoneco.2010.08.005}
+\bibitem{fmos} Faraglia, E., A. Marcet, R. Oikonomou, and A. Scott (2019). Government debt management: the
+long and the short of it. \emph{Review of Economic Studies} 86(6), 2554--2604.
+\url{https://doi.org/10.1093/restud/rdy061}
+\bibitem{ffb} Federal Financing Bank (2023). \emph{Annual Report 2023}.
+\url{https://www.ffb.gov/assets/files/AnnualReport2023.pdf}
+\bibitem{ls} Lucas, R. E., and N. L. Stokey (1983). Optimal fiscal and monetary policy in an economy without
+capital. \emph{Journal of Monetary Economics} 12(1), 55--93.
+\url{https://doi.org/10.1016/0304-3932(83)90049-1}
+\bibitem{lsy} Lustig, H., C. Sleet, and \c{S}. Yeltekin (2008). Fiscal hedging with nominal assets.
+\emph{Journal of Monetary Economics} 55(4), 710--727. \url{https://doi.org/10.1016/j.jmoneco.2008.05.012}
+\bibitem{nosbusch} Nosbusch, Y. (2008). Interest costs and the optimal maturity structure of government
+debt. \emph{Economic Journal} 118(527), 477--498.
+\bibitem{ramey11} Ramey, V. A. (2011). Identifying government spending shocks: it's all in the timing.
+\emph{Quarterly Journal of Economics} 126(1), 1--50. \url{https://doi.org/10.1093/qje/qjq008}
+\bibitem{ramey16} Ramey, V. A. (2016). Defense news shocks, 1889--2015: estimates based on news sources.
+Manuscript, April. \url{https://econweb.ucsd.edu/~vramey/research/Defense_News_Narrative.pdf}
+\bibitem{rz} Ramey, V. A., and S. Zubairy (2018). Government spending multipliers in good times and in bad:
+evidence from US historical data. \emph{Journal of Political Economy} 126(2), 850--901.
+\url{https://doi.org/10.1086/696277}
+\bibitem{dts} U.S. Department of the Treasury, Bureau of the Fiscal Service (2023). \emph{Daily Treasury
+Statement}, 1 June 2023.
+\url{https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20230601.pdf}
+\bibitem{usc} United States Code, title 31, section 3101 (public debt limit) and section 323 (investment of
+operating cash). \url{https://www.law.cornell.edu/uscode/text/31/3101},
+\url{https://www.law.cornell.edu/uscode/text/31/323}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,56 @@
+[
+  {
+    "shock": 2.5e-05,
+    "reference_late_share": 0.032300999999996416,
+    "loss_coefficient": 0.025843842205740215,
+    "analytical_coefficient": 0.025843842203762638,
+    "retention": 0.92,
+    "face_debt": 1.001,
+    "offset_slack": 0.5815880617070309
+  },
+  {
+    "shock": 2.5e-05,
+    "reference_late_share": 0.96903,
+    "loss_coefficient": 0.014048482501885373,
+    "analytical_coefficient": 0.014048482497208154,
+    "retention": 1,
+    "face_debt": 2.5,
+    "offset_slack": 0.0005777988136766111
+  },
+  {
+    "shock": 0.0001,
+    "reference_late_share": 0.032300999999996416,
+    "loss_coefficient": 0.02584384223614074,
+    "analytical_coefficient": 0.025843842205934213,
+    "retention": 0.92,
+    "face_debt": 1.001,
+    "offset_slack": 0.5814970500064753
+  },
+  {
+    "shock": 0.0001,
+    "reference_late_share": 0.96903,
+    "loss_coefficient": 0.014048482535069526,
+    "analytical_coefficient": 0.0140484824983886,
+    "retention": 1,
+    "face_debt": 2.5,
+    "offset_slack": 0.0005111985830130497
+  },
+  {
+    "shock": 0.00025,
+    "reference_late_share": 0.032300999999996416,
+    "loss_coefficient": 0.025843842412845965,
+    "analytical_coefficient": 0.02584384221809504,
+    "retention": 0.92,
+    "face_debt": 1.001,
+    "offset_slack": 0.5813150406029851
+  },
+  {
+    "shock": 0.00025,
+    "reference_late_share": 0.96903,
+    "loss_coefficient": 0.014048482736011534,
+    "analytical_coefficient": 0.01404848250499912,
+    "retention": 1,
+    "face_debt": 2.5,
+    "offset_slack": 0.00037801309800924657
+  }
+]
