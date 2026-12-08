@@ -755,24 +755,20 @@ and check the proofs, to write the programs, to run the computations and to draf
 responsible for the content and for any errors. The results have not yet been peer reviewed.
 
 Status of the claims. The statements of Theorem~\ref{thm:local} and of Proposition~\ref{prop:reversal}, the
-set $\PP$ and the bound \eqref{eq:smax} were derived again by hand in a separate AI-assisted reading, which
-found no error in them. In the proof of Theorem~\ref{thm:local}, Steps 1 to 3 and 6 are complete; Steps 4
+set $\PP$ and the bound \eqref{eq:smax} were derived again in a separate AI-assisted check. In the proof of Theorem~\ref{thm:local}, Steps 1 to 3 and 6 are complete; Steps 4
 and 5, which pass from the linear restriction to the exact problem, are outlines. A program written
-independently of the programs of the first draft solves the exact problems with bills, with one later zero
+independently of the original programs solves the exact problems with bills, with one later zero
 and with books in fixed proportions in 50-digit arithmetic, by two separate methods, and confirms the
 formula in the limit and every number of Table~\ref{tab:pulse} for the books it
 covers (bills and a zero at year 29). The same program recomputes every number that comes from the formula,
 estimates the local projections again from the data file, repeats the tests on the two episodes and runs a
 bootstrap of its own with other random numbers; all its checks pass (Appendix~\ref{app:replication}). The
-programs of the first draft were run again and reproduce their saved outputs. The interval bounds of
+original programs were run again and reproduce their saved outputs. The interval bounds of
 Section~\ref{sec:finite} and of Appendix~\ref{app:certificate} come from those programs; their logic was
-read, but they were not derived again line by line. The proof of Proposition~\ref{prop:floor} was read and
+examined, but they were not derived again line by line. The proof of Proposition~\ref{prop:floor} was checked and
 written out again step by step; its constants are not tracked. The statements of Appendix~\ref{app:sharp}
-are given with outlines of proof; these were read for their structure, and their estimates were not
-expanded. The reading corrected the first date of the estimation sample, the authorship of the
-news narrative, and the description of the United States debt limit; it named the years of the Korean
-figures, removed one figure on Treasury cash needs for which no source was found, and added the comparison
-with the measured shares of Berndt, Lustig and Yeltekin (2012). Each reference was checked against the
+are given with outlines of proof; the structure of these outlines was checked, and their estimates were not
+expanded. Each reference was checked against the
 record of its publisher or registry.
 
 Six limits should be kept in mind. First, the results are for one economy: log consumption, linear
@@ -1082,8 +1078,8 @@ move in opposite directions.
 The repository \url{https://github.com/tatashbar/debt-maturity-fiscal-news-insurance} contains the paper,
 the programs and the saved outputs.
 
-\emph{The independent program.} \texttt{code/independent\_checks.py} uses none of the programs of the first
-draft. It computes the economy without news and the constants; every number of
+\emph{The independent program.} \texttt{code/independent\_checks.py} uses none of the original
+programs. It computes the economy without news and the constants; every number of
 Sections~\ref{sec:emp} to~\ref{sec:limits} that comes from the formula; the exact optima of the nonlinear
 problems for an indexed book, for bills, for one later zero and for books of two and three dates in fixed
 proportions, in 50-digit arithmetic, by a solver for all first-order conditions and by a second solver
@@ -1096,7 +1092,7 @@ exact gains from a zero at year 29 lie inside the certified intervals. Its boots
 share are 3.1 to 18.1 percent with blocks of 24 quarters and 2.9 to 17.9 percent with blocks of 40, close to those of the paper, as they should be with
 other random numbers. All its checks pass.
 
-\emph{The programs of the first draft.} \texttt{code/replication/verify\_all.py} runs the calibration, the
+\emph{The original programs.} \texttt{code/replication/verify\_all.py} runs the calibration, the
 two resampling exercises, the episode tests, the vertex enumeration in rational arithmetic, the exact
 reversal books, the interval bounds of Tables~\ref{tab:finite}, \ref{tab:pulse} and~\ref{tab:signed} and
 60 bounds by maturity on the estimated path, and compares the results with the saved outputs. All stages

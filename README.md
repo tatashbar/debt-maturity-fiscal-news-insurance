@@ -56,7 +56,7 @@ public assets?
 - The news data and their identification: Ramey (2011, 2016); Ramey and Zubairy (2018). The measured share
   of fiscal shocks absorbed by debt returns in Berndt, Lustig and Yeltekin (2012), about 9 percent, is a
   different object from the 8.58 percent of this paper.
-- No earlier statement was found of the formula of Theorem 1, of the reversal threshold, or of the floor.
+- We did not find an earlier statement of the formula of Theorem 1, of the reversal threshold, or of the floor.
 
 ## Limits
 
@@ -71,9 +71,9 @@ public assets?
   .5 to 2).
 - The tests on the two wars use realized paths against assumed baselines. They do not identify beliefs at
   the date of mobilization.
-- The floor is a rate with an unknown constant. The sharper rates rest on outlines of proof that were read
+- The floor is a rate with an unknown constant. The sharper rates rest on outlines of proof that were checked
   for their structure only.
-- The interval bounds come from the programs of the first draft. Their logic was read; they were not derived
+- The interval bounds come from the original programs. Their logic was examined; they were not derived
   again line by line. The independent program agrees with them for bills and for a zero at year 29.
 - The face, protection and asset limits are constraints of the model, motivated by actual rules but not
   measured from them.
@@ -97,7 +97,7 @@ python verify_all.py
   projections again, runs a bootstrap with its own random numbers and repeats the tests on the two wars. It
   ends with `84 checks. ALL PASSED` and takes about five minutes. The parts that use the data are skipped
   with a notice if `rzdatnew.csv` is absent.
-- `code/replication/` holds the programs of the first draft and their saved outputs (the `.json` files).
+- `code/replication/` holds the original programs and their saved outputs (the `.json` files).
   `verify_all.py` runs the calibration, the two resampling exercises, the episode tests, the vertex
   enumeration in rational arithmetic, the exact reversal books and the interval bounds, and compares the
   results with the saved outputs (about three minutes).
