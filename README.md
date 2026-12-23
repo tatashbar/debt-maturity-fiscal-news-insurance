@@ -2,8 +2,8 @@
 
 Tohid Atashbar. Version 1.1, 23 December 2026. Not yet peer reviewed.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24916923 (all versions). Version 1.1: DOI to be added
-after the release. Previous version, 1.0: https://doi.org/10.5281/zenodo.24916924 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24916923 (all versions). Version 1.1:
+https://doi.org/10.5281/zenodo.25580085 . Previous version, 1.0: https://doi.org/10.5281/zenodo.24916924 .
 
 This is ongoing work. For the most recent version, check https://github.com/tatashbar/debt-maturity-fiscal-news-insurance.
 
