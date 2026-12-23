@@ -1,12 +1,25 @@
 # Ordinary debt offers little insurance against persistent fiscal news: estimated spending responses and an exception for reversals
 
-Tohid Atashbar. Version v1.0, 7 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version 1.1, 23 December 2026. Not yet peer reviewed.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24916923 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24916924 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24916923 (all versions). Version 1.1: DOI to be added
+after the release. Previous version, 1.0: https://doi.org/10.5281/zenodo.24916924 .
+
+This is ongoing work. For the most recent version, check https://github.com/tatashbar/debt-maturity-fiscal-news-insurance.
+
+## Changes in version 1.1
+
+- The hypothesis of Theorem 1 in version 1.0 was not sufficient. It asked that the limit on continuing par be slack for a
+  book of bills only. The limit must be slack at a book whose shares attain the minimum in the formula. The hypothesis has
+  been corrected, and a variant for a par limit that binds is proved in the appendix.
+- The six proofs that were outlines in version 1.0 are given in full: two steps of the proof of Theorem 1, and the lower and
+  upper bounds of the two sharper rates (Propositions 3 and 4).
+- The programs that test these proofs are in `code/proof_checks/`.
+- No number changed. The two figures are drawn in grey.
 
 ## What this is
 
-A paper (`paper/fiscal_news_maturity.pdf`, 23 pages, with its LaTeX source and figures), the programs that
+A paper (`paper/fiscal_news_maturity.pdf`, 29 pages, with its LaTeX source and figures), the programs that
 check its statements and produce its tables (`code/`) and the logs of a full run (`outputs/`).
 
 ## The question
@@ -37,8 +50,8 @@ public assets?
 - The Second World War and the Korean War do not pass the reversal test in any of 36 variants. Purchases
   fell sharply from their peaks, but they stayed above a baseline without mobilization.
 - A floor. With a face limit, a protected fraction of each dated payment and bounded public assets, the loss
-  is of the order of the squared shock at every maturity ceiling (Proposition 2). Sharper rates are stated
-  with outlines of proof.
+  is of the order of the squared shock at every maturity ceiling (Proposition 2). Two sharper rates are
+  proved as well (Propositions 3 and 4).
 - Bounds at finite shock size in interval arithmetic: on the estimated path the gain from maturity is
   between .0000505579 and .0000505597 log basis point, over all positive books.
 
@@ -62,17 +75,16 @@ public assets?
 
 - One economy: log consumption, linear production, a proportional labour tax, real debt, commitment, two
   equally likely states and a single date of news.
-- The formula is local. In the proof of Theorem 1 the passage from the linear restriction to the exact
-  problem is given in outline; exact computations in 50-digit arithmetic confirm the formula for particular
-  books and sizes.
+- The formula is local. The theorem gives no bound on the remainder at a given shock size, and the horizon is
+  fixed as the shock shrinks. Exact computations confirm the formula for particular books and sizes.
 - The calibration translates a reduced-form response of purchases into the model. It is not a causal
   estimate of welfare. It depends on the geometric extension of the estimated path, and the shares depend on
   preferences (36.71 to 56.29 percent for a one-year pulse as the curvature of labour disutility goes from
   .5 to 2).
 - The tests on the two wars use realized paths against assumed baselines. They do not identify beliefs at
   the date of mobilization.
-- The floor is a rate with an unknown constant. The sharper rates rest on outlines of proof that were checked
-  for their structure only.
+- The floor and the sharper rates are rates; their constants are not computed, and those of the upper bounds can
+  be large.
 - The interval bounds come from the original programs. Their logic was examined; they were not derived
   again line by line. The independent program agrees with them for bills and for a zero at year 29.
 - The face, protection and asset limits are constraints of the model, motivated by actual rules but not
@@ -97,6 +109,9 @@ python verify_all.py
   projections again, runs a bootstrap with its own random numbers and repeats the tests on the two wars. It
   ends with `84 checks. ALL PASSED` and takes about five minutes. The parts that use the data are skipped
   with a notice if `rzdatnew.csv` is absent.
+- `code/proof_checks/` holds two programs that test the proofs of version 1.1: `python test_theorem.py` (the exact
+  problem over all books with the limits imposed, against the formula) and `python test_rates.py` (the inequalities,
+  plans and rates of the appendix on sharper rates). Each ends with `ALL PASSED`.
 - `code/replication/` holds the original programs and their saved outputs (the `.json` files).
   `verify_all.py` runs the calibration, the two resampling exercises, the episode tests, the vertex
   enumeration in rational arithmetic, the exact reversal books and the interval bounds, and compares the
@@ -115,10 +130,11 @@ To rebuild the paper: `pdflatex fiscal_news_maturity.tex`, three times, in `pape
 
 ## How this work was carried out
 
-The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2
-(Anthropic), inside his own AI modeling tool, Economic Modeling Studio ("The Studio"),
-https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance;
-see the section of that name in the paper. The author is responsible for the content and for any errors.
+During the preparation of this work the author used AI tools (Astra 6.2, OpenAI, and Claude Fable 5.2 and Claude Opus 5.6,
+both Anthropic), along with his own AI modeling tool, Economic Modeling Studio ("The Studio"),
+https://github.com/tatashbar/Economic-Modeling-Studio, to assist with derivations, checking, programming and drafting.
+Claude Opus 5.6 was used for the proofs completed in version 1.1. The author reviewed and verified the content and takes
+full responsibility for it. Not yet peer reviewed.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive
 Board, or IMF management.
@@ -130,6 +146,6 @@ are theirs and are not part of this repository.
 
 ## How to cite
 
-Atashbar, T. (2026). *Ordinary debt offers little insurance against persistent fiscal news: estimated spending responses and an exception for reversals.* Version 1.0, 7 December 2026. https://doi.org/10.5281/zenodo.24916923 (all versions); https://github.com/tatashbar/debt-maturity-fiscal-news-insurance.
+Atashbar, T. (2026). *Ordinary debt offers little insurance against persistent fiscal news: estimated spending responses and an exception for reversals.* Version 1.1, 23 December 2026. https://doi.org/10.5281/zenodo.24916923 (all versions); https://github.com/tatashbar/debt-maturity-fiscal-news-insurance.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.

@@ -1,0 +1,80 @@
+A. pointwise inequalities
+  nu=0.3: sup over far cells of |n^(1+nu)-n*^(1+nu)|/loss = 7.42 (finite)
+  nu=0.5: sup over far cells of |n^(1+nu)-n*^(1+nu)|/loss = 7.77 (finite)
+  nu=1: sup over far cells of |n^(1+nu)-n*^(1+nu)|/loss = 8.16 (finite)
+  bad cells: loss >= b2[1+log(c*/c)] with b2=b1/(1+b1+C0): ok
+  nu=2: sup over far cells of |n^(1+nu)-n*^(1+nu)|/loss = 8.83 (finite)
+  nu=4: sup over far cells of |n^(1+nu)-n*^(1+nu)|/loss = 9.95 (finite)
+B. explicit upper-bound plans
+  beta=0.97 pulse         d=1e-03 joint: loss/rate in [0.0289,5.38e+03]  zero-asset: [0.0289,63.3]  min slack 4.86e-19  max residual/d 7.2e-12
+  beta=0.97 pulse         d=1e-04 joint: loss/rate in [0.0289,5.15e+03]  zero-asset: [0.0289,63.3]  min slack 4.77e-22  max residual/d 5.7e-11
+  beta=0.97 pulse         d=1e-05 joint: loss/rate in [0.0289,5e+03]  zero-asset: [0.0289,63.3]  min slack 4.82e-25  max residual/d 3.6e-10
+  beta=0.97 pulse         d=1e-06 joint: loss/rate in [0.0289,4.8e+03]  zero-asset: [0.0289,63.3]  min slack 4.73e-28  max residual/d 7.8e-10
+  beta=0.97 permanent     d=1e-03 joint: loss/rate in [0.696,1.46e+05]  zero-asset: [17.2,3.03e+03]  min slack 2.00e-20  max residual/d 4.3e-12
+  beta=0.97 permanent     d=1e-04 joint: loss/rate in [0.665,1.41e+05]  zero-asset: [17.2,3.07e+03]  min slack 1.96e-23  max residual/d 3.3e-12
+  beta=0.97 permanent     d=1e-05 joint: loss/rate in [0.646,1.37e+05]  zero-asset: [17.2,3.11e+03]  min slack 1.98e-26  max residual/d 3.3e-11
+  beta=0.97 permanent     d=1e-06 joint: loss/rate in [0.628,1.3e+05]  zero-asset: [17.2,3.06e+03]  min slack 1.94e-29  max residual/d 3.3e-10
+  beta=0.97 geometric .8  d=1e-03 joint: loss/rate in [0.355,2.09e+04]  zero-asset: [0.355,392]  min slack 1.39e-19  max residual/d 2.1e-12
+  beta=0.97 geometric .8  d=1e-04 joint: loss/rate in [0.355,2.01e+04]  zero-asset: [0.355,347]  min slack 1.36e-22  max residual/d 3.3e-12
+  beta=0.97 geometric .8  d=1e-05 joint: loss/rate in [0.355,1.96e+04]  zero-asset: [0.355,312]  min slack 1.38e-25  max residual/d 4.4e-11
+  beta=0.97 geometric .8  d=1e-06 joint: loss/rate in [0.355,1.89e+04]  zero-asset: [0.355,284]  min slack 1.35e-28  max residual/d 1.0e-09
+  beta=0.97 delayed       d=1e-03 joint: loss/rate in [0.0142,2.64e+03]  zero-asset: [0.0142,44.3]  min slack 6.93e-19  max residual/d 9.9e-12
+  beta=0.97 delayed       d=1e-04 joint: loss/rate in [0.0142,2.53e+03]  zero-asset: [0.0142,44.3]  min slack 6.80e-22  max residual/d 1.6e-11
+  beta=0.97 delayed       d=1e-05 joint: loss/rate in [0.0142,2.46e+03]  zero-asset: [0.0142,44.3]  min slack 6.88e-25  max residual/d 6.9e-10
+  beta=0.97 delayed       d=1e-06 joint: loss/rate in [0.0142,2.36e+03]  zero-asset: [0.0142,44.3]  min slack 6.75e-28  max residual/d 3.9e-09
+  beta=0.6 pulse         d=1e-03 joint: loss/rate in [0.542,41.6]  zero-asset: [1.28,6.1]  min slack 2.71e-19  max residual/d 4.4e-13
+  beta=0.6 pulse         d=1e-04 joint: loss/rate in [0.535,41.8]  zero-asset: [1.28,6.21]  min slack 2.75e-22  max residual/d 4.4e-12
+  beta=0.6 pulse         d=1e-05 joint: loss/rate in [0.531,42]  zero-asset: [1.28,6.31]  min slack 2.79e-25  max residual/d 2.2e-11
+  beta=0.6 pulse         d=1e-06 joint: loss/rate in [0.527,42.2]  zero-asset: [1.28,6.41]  min slack 2.84e-28  max residual/d 7.8e-10
+  beta=0.6 permanent     d=1e-03 joint: loss/rate in [0.567,101]  zero-asset: [4.85,15.5]  min slack 1.39e-19  max residual/d 6.7e-13
+  beta=0.6 permanent     d=1e-04 joint: loss/rate in [0.557,101]  zero-asset: [4.85,15.8]  min slack 1.41e-22  max residual/d 4.4e-12
+  beta=0.6 permanent     d=1e-05 joint: loss/rate in [0.55,101]  zero-asset: [4.85,16]  min slack 1.43e-25  max residual/d 3.3e-11
+  beta=0.6 permanent     d=1e-06 joint: loss/rate in [0.544,102]  zero-asset: [4.85,16.3]  min slack 1.45e-28  max residual/d 3.3e-10
+  beta=0.6 geometric .8  d=1e-03 joint: loss/rate in [0.559,68]  zero-asset: [3.21,9.52]  min slack 1.71e-19  max residual/d 4.4e-13
+  beta=0.6 geometric .8  d=1e-04 joint: loss/rate in [0.55,68.3]  zero-asset: [3.21,9.66]  min slack 1.73e-22  max residual/d 3.3e-12
+  beta=0.6 geometric .8  d=1e-05 joint: loss/rate in [0.544,68.6]  zero-asset: [3.21,9.79]  min slack 1.76e-25  max residual/d 3.3e-11
+  beta=0.6 geometric .8  d=1e-06 joint: loss/rate in [0.539,69]  zero-asset: [3.21,9.9]  min slack 1.79e-28  max residual/d 4.4e-10
+  beta=0.6 delayed       d=1e-03 joint: loss/rate in [0.184,15.3]  zero-asset: [0.184,5.72]  min slack 7.12e-19  max residual/d 6.7e-13
+  beta=0.6 delayed       d=1e-04 joint: loss/rate in [0.184,15.3]  zero-asset: [0.184,5.88]  min slack 7.23e-22  max residual/d 3.3e-12
+  beta=0.6 delayed       d=1e-05 joint: loss/rate in [0.184,15.4]  zero-asset: [0.184,6.01]  min slack 7.35e-25  max residual/d 6.7e-11
+  beta=0.6 delayed       d=1e-06 joint: loss/rate in [0.184,15.5]  zero-asset: [0.184,6.13]  min slack 7.46e-28  max residual/d 3.3e-10
+C. numerical optimum over all positive books, beta=.5
+   d=0.03 eta=3e-03 M/c=0.0 J=14: loss 7.376e-04  loss/d^2 0.82 (long)  loss/joint 1.52  loss/zero-asset 1.2
+   d=0.03 eta=3e-03 M/c=0.0 J=18: loss 7.395e-04  loss/d^2 0.822 (long)  loss/joint 8.91  loss/zero-asset 1.21
+   d=0.03 eta=3e-03 M/c=0.0 J=22: loss 7.376e-04  loss/d^2 0.82 (long)  loss/joint 15.4  loss/zero-asset 1.2
+   d=0.03 eta=3e-03 M/c=0.01 J=14: loss 4.114e-04  loss/d^2 0.457 (long)  loss/joint 0.85  loss/zero-asset 0.815
+   d=0.03 eta=3e-03 M/c=0.01 J=18: loss 4.114e-04  loss/d^2 0.457 (long)  loss/joint 4.97  loss/zero-asset 0.815
+   d=0.03 eta=3e-03 M/c=0.01 J=22: loss 4.114e-04  loss/d^2 0.457 (long)  loss/joint 8.6  loss/zero-asset 0.815
+   d=0.03 eta=3e-03 M/c=1.0 J=14: loss 2.269e-04  loss/d^2 0.252 (long)  loss/joint 0.484  loss/zero-asset 2.52
+   d=0.03 eta=3e-03 M/c=1.0 J=18: loss 7.032e-05  loss/d^2 0.0781 (long)  loss/joint 1.03  loss/zero-asset 0.781
+   d=0.03 eta=3e-03 M/c=1.0 J=22: loss 6.125e-05  loss/d^2 0.0681 (long)  loss/joint 1.85  loss/zero-asset 0.681
+   d=0.03 eta=3e-05 M/c=0.0 J=14: loss 2.269e-04  loss/d^2 0.252 (long)  loss/joint 0.516  loss/zero-asset 22.1
+   d=0.03 eta=3e-05 M/c=0.0 J=18: loss 1.947e-05  loss/d^2 0.0216 (long)  loss/joint 0.506  loss/zero-asset 1.9
+   d=0.03 eta=3e-05 M/c=0.0 J=22: loss 1.947e-05  loss/d^2 0.0216 (long)  loss/joint 5.58  loss/zero-asset 1.9
+   d=0.03 eta=3e-05 M/c=0.01 J=14: loss 2.269e-04  loss/d^2 0.252 (long)  loss/joint 0.516  loss/zero-asset 45
+   d=0.03 eta=3e-05 M/c=0.01 J=18: loss 1.947e-05  loss/d^2 0.0216 (long)  loss/joint 0.506  loss/zero-asset 3.86
+   d=0.03 eta=3e-05 M/c=0.01 J=22: loss 1.040e-05  loss/d^2 0.0116 (long)  loss/joint 2.98  loss/zero-asset 2.06
+   d=0.03 eta=3e-05 M/c=1.0 J=14: loss 2.269e-04  loss/d^2 0.252 (long)  loss/joint 0.516  loss/zero-asset 252
+   d=0.03 eta=3e-05 M/c=1.0 J=18: loss 1.947e-05  loss/d^2 0.0216 (long)  loss/joint 0.508  loss/zero-asset 21.6
+   d=0.03 eta=3e-05 M/c=1.0 J=22: loss 1.771e-06  loss/d^2 0.00197 (long)  loss/joint 0.531  loss/zero-asset 1.97
+   d=0.01 eta=1e-03 M/c=0.0 J=14: loss 1.951e-04  loss/d^2 1.95 (bills)  loss/joint 1.95  loss/zero-asset 2.47
+   d=0.01 eta=1e-03 M/c=0.0 J=18: loss 1.083e-04  loss/d^2 1.08 (long)  loss/joint 2.79  loss/zero-asset 1.37
+   d=0.01 eta=1e-03 M/c=0.0 J=22: loss 1.083e-04  loss/d^2 1.08 (long)  loss/joint 13.9  loss/zero-asset 1.37
+   d=0.01 eta=1e-03 M/c=0.01 J=14: loss 1.951e-04  loss/d^2 1.95 (bills)  loss/joint 1.95  loss/zero-asset 3.48
+   d=0.01 eta=1e-03 M/c=0.01 J=18: loss 5.955e-05  loss/d^2 0.595 (long)  loss/joint 1.53  loss/zero-asset 1.06
+   d=0.01 eta=1e-03 M/c=0.01 J=22: loss 5.952e-05  loss/d^2 0.595 (long)  loss/joint 7.68  loss/zero-asset 1.06
+   d=0.01 eta=1e-03 M/c=1.0 J=14: loss 1.951e-04  loss/d^2 1.95 (bills)  loss/joint 1.95  loss/zero-asset 19.5
+   d=0.01 eta=1e-03 M/c=1.0 J=18: loss 1.905e-05  loss/d^2 0.19 (long)  loss/joint 0.512  loss/zero-asset 1.9
+   d=0.01 eta=1e-03 M/c=1.0 J=22: loss 7.595e-06  loss/d^2 0.076 (long)  loss/joint 1.24  loss/zero-asset 0.76
+   d=0.01 eta=1e-05 M/c=0.0 J=14: loss 1.951e-04  loss/d^2 1.95 (bills)  loss/joint 1.95  loss/zero-asset 156
+   d=0.01 eta=1e-05 M/c=0.0 J=18: loss 1.753e-05  loss/d^2 0.175 (long)  loss/joint 0.517  loss/zero-asset 14
+   d=0.01 eta=1e-05 M/c=0.0 J=22: loss 1.426e-06  loss/d^2 0.0143 (long)  loss/joint 0.505  loss/zero-asset 1.14
+   d=0.01 eta=1e-05 M/c=0.01 J=14: loss 1.951e-04  loss/d^2 1.95 (bills)  loss/joint 1.95  loss/zero-asset 348
+   d=0.01 eta=1e-05 M/c=0.01 J=18: loss 1.753e-05  loss/d^2 0.175 (long)  loss/joint 0.517  loss/zero-asset 31.3
+   d=0.01 eta=1e-05 M/c=0.01 J=22: loss 1.426e-06  loss/d^2 0.0143 (long)  loss/joint 0.505  loss/zero-asset 2.54
+   d=0.01 eta=1e-05 M/c=1.0 J=14: loss 1.951e-04  loss/d^2 1.95 (bills)  loss/joint 1.95  loss/zero-asset 1.95e+03
+   d=0.01 eta=1e-05 M/c=1.0 J=18: loss 1.753e-05  loss/d^2 0.175 (long)  loss/joint 0.518  loss/zero-asset 175
+   d=0.01 eta=1e-05 M/c=1.0 J=22: loss 1.426e-06  loss/d^2 0.0143 (long)  loss/joint 0.508  loss/zero-asset 14.3
+  joint rate (M/c in .01, 1): loss/rate in [0.484,8.6];  zero-asset rate as a lower bound at every horizon: min 0.681;  points 24, 36; not converged 0
+  of these in the range where bills are not of the best order: 20 points, loss/rate in [0.484,8.6];  zero-asset rate at J=22: [0.681,14.3]
+ALL PASSED

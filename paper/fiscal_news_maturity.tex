@@ -31,7 +31,8 @@
 and an exception for reversals}
 \author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
 represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version v1.0, 7 December 2026}
+\date{Version 1.1, 23 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check
+\url{https://github.com/tatashbar/debt-maturity-fiscal-news-insurance}.}}
 
 \begin{document}
 \maketitle
@@ -117,7 +118,8 @@ Section~\ref{sec:lit} places the results in the literature. Section~\ref{sec:mod
 the limits. Section~\ref{sec:formula} derives the formula. Section~\ref{sec:emp} gives the calibration,
 Section~\ref{sec:timing} the timing results, Section~\ref{sec:reversal} the reversal result and the two
 episodes, Section~\ref{sec:limits} the role of the limits and the floor, and Section~\ref{sec:finite} the
-computations at finite shock size. Section~\ref{sec:ai} describes how the work was carried out and its
+computations at finite shock size. Appendices~\ref{app:exact}, \ref{app:floor} and~\ref{app:sharp} contain the longer
+proofs. Section~\ref{sec:ai} describes how the work was carried out and its
 limits.
 
 \section{Related literature}\label{sec:lit}
@@ -209,8 +211,14 @@ value of the protected original payments still outstanding, both in goods. The b
 must roll over is $D_{t,s}=R_{t,s}-S_{t,s}$. A negative $D$ is a public asset. We require
 $D_{t,s}\ge-M$ with $M\ge0$.
 
-A limit on the par value of continuing positive debt is also allowed. In the local results it is assumed
-slack. The computations of Section~\ref{sec:finite} impose it with a tight value. There is no limit on the
+Both $R_{t,s}$ and $S_{t,s}$ are taken before the surplus and the payment of date $t$, so they include them,
+and the asset limit is required at $1\le t$ (at $t=0$ it holds by itself, since the protected part is at most
+the whole book).
+
+A limit on the par value of continuing positive debt is also allowed. Par at date $t\ge1$ is
+$\max\{D_{t,s},0\}+\eta\sum_{j\ge t}f_j$, the maturing bill plus the face of the protected payments. In the
+local results it is assumed slack at the relevant book. The computations of Section~\ref{sec:finite} impose it
+with a tight value. There is no limit on the
 market value of the book and no floor on consumption.
 
 \subsection{Benchmark}
@@ -249,36 +257,45 @@ can be moved to change the surpluses and the prices of the book. Let $V^I(\delta
 the largest expected utility with an indexed book and with an ordinary book of horizon $J$.
 
 \begin{theorem}[Loss of the best ordinary book]\label{thm:local}
-Fix a finite horizon $J$, a bounded profile $a$ and a face limit $F>cH$. Suppose that in the economy
-without news the limit on continuing par is slack for a book of bills, so that only the limits in
-\eqref{eq:P} can bind. Then
+Fix a finite horizon $J$, a bounded profile $a$ and a face limit $F>cH$. Suppose that the limit on continuing
+par, if there is one, is slack in the economy without news at a book whose shares attain the minimum below.
+Then, as $\delta\to0$,
 \[
  V^I(\delta)-V_J^O(\delta)=\frac{h\,\delta^2}{8}\,\min_{p\in\PP}\frac{A(p)^2}{T(p)}+o(\delta^2).
 \]
 If $A$ has one sign on $\PP$, the minimum is attained at a vertex of $\PP$. For a book with a single
-payment date $j$ that belongs to $\PP$, the share of the loss under bills that is recovered is
+payment date $j$ that belongs to $\PP$ and at which par is slack, the share of the loss under bills that is
+recovered is, to leading order and if $A(e_0)\ne0$,
 \begin{equation}\label{eq:recovery}
  1-\frac{T_0}{T_j}\Bigl(\frac{A(e_j)}{A(e_0)}\Bigr)^{2},\qquad T_j=T(e_j)=\frac{z^2}{1-\beta}-2zH+\frac{H^2}{w_j}.
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the indexed plan and an exact expression for the loss.} With an indexed book the planner
-maximizes expected utility subject to \eqref{eq:mean}. With a multiplier $\xi$ on \eqref{eq:mean} and
-$k=1+\xi(1+\nu)$, each $n^*_{t,s}$ maximizes
+\emph{Step 1: the indexed plan and an exact expression for the loss.} Only plans with finite expected utility
+matter. For them $\sum_tw_tn_{t,s}^{1+\nu}<\infty$, because $\log(n-g)\le\frac{n^{1+\nu}}{2(1+\nu)}+C$; so all
+sums below converge absolutely. With an indexed book the planner maximizes expected utility subject to
+\eqref{eq:mean}. With a multiplier $\xi$ on \eqref{eq:mean} and $k=1+\xi(1+\nu)$, each $n^*_{t,s}$ maximizes
 \[
  \varphi(n;g_{t,s})=\log(n-g_{t,s})-\frac{k\,n^{1+\nu}}{1+\nu},\qquad\text{so}\qquad
  \frac1{n^*_{t,s}-g_{t,s}}=k\,(n^*_{t,s})^{\nu}.
 \]
-The multiplier $k(\delta)$ is smooth and even in $\delta$, because the two states change places when
-$\delta$ changes sign and the mean budget is strictly monotone in $k$; at $\delta=0$ it equals
-$k_0=1/(c\bar n^\nu)$. For any plan that satisfies \eqref{eq:mean}, the terms in $\xi$ cancel and
+For $k>0$ this equation has one solution, which is smooth in $(k,g)$ and strictly decreasing in $k$. The mean
+of the discounted surpluses is therefore smooth in $(k,\delta)$ and strictly increasing in $k$, and at
+$\delta=0$ it equals $H$ for $k_0=1/(c\bar n^\nu)$. The implicit function theorem gives a unique smooth
+$k(\delta)$ near $k_0$ that satisfies \eqref{eq:mean}. It is even in $\delta$, because the two states change
+places when $\delta$ changes sign. Hence $k(\delta)=k_0+O(\delta^2)$, and $n^*_{t,s}=\bar n+O(\delta)$
+uniformly in $t$. For any plan that satisfies \eqref{eq:mean}, the sum $\sum_{s,t}w_tn_{t,s}^{1+\nu}$ is the
+same as for $n^*$, so the terms in $\xi$ cancel and
 \begin{equation}\label{eq:lossid}
  V^I-V=\tfrac12\sum_{s}\sum_{t\ge0}w_t\,\ell_{t,s},\qquad
  \ell_{t,s}=\varphi(n^*_{t,s};g_{t,s})-\varphi(n_{t,s};g_{t,s})\ge0 .
 \end{equation}
-Each $\ell_{t,s}$ is the shortfall of a strictly concave function from its maximum. Its second derivative
-at the maximum is $-h$ at $\delta=0$, so $\ell_{t,s}=\tfrac h2(n_{t,s}-n^*_{t,s})^2$ to leading order.
+In particular $n^*$ is optimal. For small $\delta$ both $H^*_s$ are positive and an indexed book of a bill and
+one contingent payment at date $0$, with total face $cH+O(\delta)<F$, implements it. Each $\ell_{t,s}$ is the
+shortfall of a strictly concave function from its maximum. Its second derivative at the maximum is $-h$ at
+$\delta=0$, so $\ell_{t,s}=\bigl(\tfrac h2+O(\delta)\bigr)(n_{t,s}-n^*_{t,s})^2$, uniformly over cells with
+$|n_{t,s}-n^*_{t,s}|\le C\delta$.
 
 \emph{Step 2: the linear restriction.} Differentiating the first-order condition gives $\partial
 n^*/\partial g=n_g$ and $\partial c^*/\partial g=n_g-1$ at $\delta=0$. Write
@@ -305,30 +322,12 @@ weight. By the Cauchy--Schwarz inequality the smallest value of $\sum_{s,t}w_tv_
 \eqref{eq:linear} is $A(p)^2/(2T(p))$, attained by a direction that is antisymmetric in the two states and
 bounded. The loss coefficient for shares $p$ is therefore $hA(p)^2/(8T(p))$.
 
-\emph{Step 4: the bound is attained (outline).} Take $p$ in the interior of the limits. The minimizing
-direction of Step 3 is bounded and, by state, constant after date $J$. Three adjustments are available: its
-amplitude, a common change of labour, and a common rescaling of the faces. The derivatives of the difference
-of the two budgets, of the mean surplus and of the mean proceeds with respect to these three adjustments
-form a matrix that is triangular after elimination of the mean surplus, with nonzero diagonal entries
-because $T(p)>0$, $\bar n>0$ and $H>0$. The implicit function theorem then gives exact plans that satisfy
-\eqref{eq:budget} and \eqref{eq:mean}, with the first-order labour changes of Step 3. They stay uniformly
-close to the economy without news, so the limits remain slack. For a $p$ on the boundary of $\PP$, mix it
-with a small weight on bills, which gives slack in every limit because $F>cH$, and let the weight go to
-zero after $\delta$.
-
-\emph{Step 5: no ordinary plan does better (outline).} Take ordinary plans with loss at most that of the
-bill plan, which is $O(\delta^2)$. Faces on finitely many dates lie in a compact set, so along a
-subsequence the shares converge to some $p$, and $p\in\PP$ because the limits are closed conditions. By
-\eqref{eq:lossid} and strict concavity, cells where labour is within a fixed distance of $n^*$ satisfy
-$\sum w_t(n_{t,s}-n^*_{t,s})^2\le C\delta^2$. In the remaining cells $\ell_{t,s}$ is bounded below by a
-constant times both $|n_{t,s}-n^*_{t,s}|$ and the remainder in the expansion of $1-n^{1+\nu}$, because of
-the logarithm at zero consumption and the growth of $n^{1+\nu}$; their total weight is therefore
-$O(\delta^2)$, and their contribution to the budgets, after division by $\delta$, is $O(\delta)$. The
-payment dates $j\le J$ have weights at least $\beta^J$, so they are near cells for small $\delta$, and the
-expansion of the prices in Step 2 applies to them. In the near cells the tails after a date $K$
-contribute $O(\beta^{K/2})$ to the linear budget by the Cauchy--Schwarz inequality, and on each fixed
-prefix the expansion is uniform. Letting $K$ grow, the scaled labour changes satisfy \eqref{eq:linear} in
-the limit, and Step 3 bounds the loss below by $hA(p)^2\delta^2/(8T(p))-o(\delta^2)$.
+\emph{Steps 4 and 5: the passage to the exact problem.} Appendix~\ref{app:exact} proves two facts. For every
+$p\in\PP$ at which par is slack there are exact ordinary plans, which respect all limits, with a loss that, after a
+small admixture of bills, is as close as we like to $hA(p)^2\delta^2/(8T(p))$, up to $o(\delta^2)$ (Step 4). And along any sequence
+$\delta\to0$ the best ordinary plans have a loss of at least
+$\min_{p\in\PP}hA(p)^2\delta^2/(8T(p))-o(\delta^2)$ (Step 5). Together they give the first claim. The minimum
+exists, since $\PP$ is compact and nonempty (it contains $e_0$) and $T\ge z^2\beta^{J+1}/(1-\beta)>0$.
 
 \emph{Step 6: vertices.} $\sqrt{T(p)}$ is the norm of the vector $\bigl((Hp_t-zw_t)/\sqrt{w_t}\bigr)_t$,
 which is affine in $p$, so it is convex. Let $A>0$ on $\PP$ and $p=\sum_i\lambda_ip^{(i)}$ a convex
@@ -338,17 +337,28 @@ combination. Then
  \le\max_i\frac{\sqrt{T(p^{(i)})}}{A(p^{(i)})} .
 \]
 So the largest value of $\sqrt T/A$, which is the smallest value of $A^2/T$, is attained at a vertex. The
-case $A<0$ is the same with $-A$. Formula \eqref{eq:recovery} is the ratio of the coefficients at $e_j$ and
-at $e_0$.
+case $A<0$ is the same with $-A$. The set $\PP$ is a bounded polyhedron, so it is the convex hull of its
+finitely many vertices.
+
+\emph{A single payment date.} For books with shares $e_j$ only, Step 5 applies with the limit $p=e_j$ and gives
+the lower bound $hA(e_j)^2/(8T(e_j))$, and Step 4 attains it when the limits are slack at $e_j$. If the face
+limit or an asset limit holds with equality at $e_j$, it is approached by books with a small admixture of bills.
+Formula \eqref{eq:recovery} is one minus the ratio of the coefficients at $e_j$ and at $e_0$.
 \end{proof}
 
-Steps 1 to 3 and 6 are complete. Steps 4 and 5 are given in outline. As a check that does not depend on
-them, we solved the exact nonlinear problems with bills, with one later zero and with books of two and
-three dates in fixed proportions, in 50-digit arithmetic, for several profiles. The ratio of the exact loss
-to the formula tends to one as the shock shrinks (Appendix~\ref{app:replication}).
+Par at a book with shares $p$ is at most $cH+\eta F$ in the economy without news, so the hypothesis on par
+holds whenever the par limit exceeds this number. In the calibration below $cH+\eta F$ is $.975$ of output and
+the limit is $1.50$. With the higher protection of Section~\ref{sec:limits} the bound $cH+\eta F$ is above $1.50$, but par at the best
+books reported there is below $.69$ of output. If the par limit is above $cH$ but binds at the minimizer, the theorem holds with $\PP$
+replaced by the smaller set on which par also respects its limit (Appendix~\ref{app:exact}).
 
-If $A$ changes sign on $\PP$, the minimum in the theorem is zero and the loss is of smaller order than
-$\delta^2$. Section~\ref{sec:reversal} shows that the loss is then exactly zero for small shocks in a
+As a check that does not depend on the proof, we solved the exact nonlinear problems with bills, with one
+later zero and with books of two and three dates in fixed proportions, in 50-digit arithmetic, for several
+profiles, and in a second program the exact problem over all books with the limits imposed. The ratio of the
+exact loss to the formula tends to one as the shock shrinks (Appendix~\ref{app:replication}).
+
+If $A$ changes sign on $\PP$, it has a zero there, because $A$ is affine and $\PP$ is convex. The minimum in
+the theorem is then zero and the loss is of smaller order than $\delta^2$. Section~\ref{sec:reversal} shows that the loss is then exactly zero for small shocks in a
 leading case.
 
 \section{Calibration to historical spending news}\label{sec:emp}
@@ -498,8 +508,8 @@ consumption.
 \subsection{The threshold}
 \begin{proposition}[Positive spanning of an anticipated reversal]\label{prop:reversal}
 Let $a=(1,-r,0,0,\dots)$ with $0<r<1/\beta$, so that discounted spending still rises in the high state.
-Consider a menu of the two dates $0$ and $1$, and let $s_{\max}$ be the largest share of date $1$ in
-$\PP$. Let
+Consider a menu of the two dates $0$ and $1$ with a face limit $F>cH$, and let $s_{\max}>0$ be the largest
+share of date $1$ in $\PP$. Let
 \[
  r_*(s)=\frac{\kr+\kv(1-s)}{\beta\kr+\kv s}.
 \]
@@ -522,16 +532,23 @@ allocation, hence also \eqref{eq:mean}. For a book with share $p$ at date $1$, f
  A(p)=\kr(1-\beta r)+\kv\bigl[1-(1+r)p\bigr].
 \]
 It is strictly decreasing in $p$, and $A(0)>0$. It has a zero strictly inside $[0,s_{\max}]$ exactly when
-$A(s_{\max})<0$, which is $r>r_*(s_{\max})$. To first order in $\delta$ the differences
-$\varrho-Q_0$ and $Q_1-\varrho$ are positive multiples of $A(0)$ and $-A(1)$, so $\varrho$ lies between
-$Q_0$ and $Q_1$ for small $\delta\neq0$, and $\pi$ converges to the zero of $A$. The book therefore has
-shares inside $\PP$ with slack in the face and asset limits. If $A(s_{\max})>0$, then $A>0$ on
-$[0,s_{\max}]$ and Theorem~\ref{thm:local} gives a positive coefficient.
+$A(s_{\max})<0$, which is $r>r_*(s_{\max})$; then also $A(1)<0$. By Step 2 of the proof of
+Theorem~\ref{thm:local}, with $S=1-\beta r$,
+\[
+ \varrho=1+\frac{\kr S}{cH}\,\delta+O(\delta^2),\qquad
+ Q_j=\frac{c^*_{j,+}}{c^*_{j,-}}=1-\frac{\kv a_j}{cH}\,\delta+O(\delta^2),
+\]
+so $\varrho-Q_0=A(0)\delta/(cH)+O(\delta^2)$ and $Q_1-\varrho=-A(1)\delta/(cH)+O(\delta^2)$. Both are positive
+for small $\delta>0$, and $\pi$ converges to $A(0)/(A(0)-A(1))$, which is the zero of $A$, since $A$ is affine.
+This zero is strictly between $0$ and $s_{\max}$. The face and asset limits are affine in the share, strict at
+$0$ and satisfied at $s_{\max}$, so they are strict at the zero, and by continuity they hold for the exact book
+when $\delta$ is small. If $A(s_{\max})>0$, then $A>0$ on $[0,s_{\max}]$, and Step 5 of the proof of
+Theorem~\ref{thm:local}, which does not use the par limit, gives a positive coefficient.
 \end{proof}
 
 When the whole issue can be placed at date $1$, the threshold is $r_*(1)=.7381$ in the benchmark. With a
 cap of $.97$ on the later share it is $.7531$. If $s_{\max}\le\beta/(1+\beta)$ the threshold is at least
-$1/\beta$, so no reversal with a positive discounted cost can be spanned; for instance a face limit that
+$1/\beta$, because $\beta[\kr+\kv(1-s)]\ge\beta\kr+\kv s$ is the same as $s\le\beta/(1+\beta)$; so no reversal with a positive discounted cost can be spanned; for instance a face limit that
 allows $s_{\max}=.03233$ gives a threshold of $1.3968$. At $r=.9$ and a loose face limit we computed the
 exact book for shocks of up to four points of output: at four points the later share is $.69120$ and the
 two faces are $.17987$ and $.43298$ of output, and an interval computation verifies positive residual
@@ -544,7 +561,8 @@ the scores
 \begin{equation}\label{eq:score}
  \kr\,S+\kv\,a_j
 \end{equation}
-take both signs on dates that can be financed. A present value is not enough for this. The profiles
+take both signs on dates that can be financed: $A(p)$ is the average of these scores with weights $p_j$, so it
+has a zero on books of such dates exactly when the scores do not all have one strict sign. A present value is not enough for this. The profiles
 $(1,0,0)$ and $(1,-3,3/\beta)$ have the same initial change and the same discounted cost; the first has no
 pair of dates with scores of opposite sign and the second has one. The proposition concerns a reversal
 that is known and priced at the news date. It does not apply to an announcement that a later government
@@ -600,7 +618,7 @@ With payment dates $0$ and $1$, the share of date $1$ is bounded by
  s_{\max}=\min\Bigl\{1,\ \frac{F/(cH)-1}{\beta^{-1}-1},\ \frac{\beta}{\eta}\Bigl(1+\frac{M}{cH}\Bigr)\Bigr\},
 \end{equation}
 where the last term is absent if $\eta=0$. By Theorem~\ref{thm:local} the best share is $0$ or
-$s_{\max}$. The two-period bond recovers nearly half of the loss from a one-year pulse only if nearly the
+$s_{\max}$ when $A$ has one sign. The two-period bond recovers nearly half of the loss from a one-year pulse only if nearly the
 whole issue can be placed after the episode. That needs room for $3.09$ percent more face than the
 existing debt at $\beta=.97$, which is $1.86$ percent of output in the benchmark, and it needs
 $\eta\le\beta(1+M/(cH))$. These are requirements of the model and not measurements of a statutory limit.
@@ -645,7 +663,7 @@ statement about rates. It gives no coefficient, and it does not say that maturit
 coefficient can fall, as in Theorem~\ref{thm:local}. The term $\eta\delta/\BB$ equals
 $\eta\delta(1-\beta)/(1+(1-\beta)M/c)$, so when $M/c$ is small relative to $(1-\beta)^{-1}$ the exact size
 of $M$ matters little. The proposition does not explain the 47.86 percent of the pulse: at a fixed short
-horizon the limits enter through $\PP$. Appendix~\ref{app:sharp} states sharper rates, including the case in
+horizon the limits enter through $\PP$. Appendix~\ref{app:sharp} proves sharper rates, including the case in
 which protection and asset capacity vanish together.
 
 The two limits are stated separately because actual rules count the two sides of the balance sheet
@@ -746,17 +764,19 @@ maturity ceiling removes the loss.
 
 \section{How this work was carried out}\label{sec:ai}
 
-The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2
-(OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The
-Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
-step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results
-to pursue and set the standards of verification. Under that direction the AI systems were used to derive
-and check the proofs, to write the programs, to run the computations and to draft the text. The author is
-responsible for the content and for any errors. The results have not yet been peer reviewed.
+During the preparation of this work the author used AI tools (Astra~6.2, OpenAI, and Claude Fable~5.2 and Claude
+Opus~5.6, both Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, to assist with derivations, checking, programming and
+drafting. Claude Opus~5.6 was used for the proofs completed in version 1.1. The author reviewed and verified the
+content and takes full responsibility for it. Not yet peer reviewed.
 
 Status of the claims. The statements of Theorem~\ref{thm:local} and of Proposition~\ref{prop:reversal}, the
-set $\PP$ and the bound \eqref{eq:smax} were derived again in a separate AI-assisted check. In the proof of Theorem~\ref{thm:local}, Steps 1 to 3 and 6 are complete; Steps 4
-and 5, which pass from the linear restriction to the exact problem, are outlines. A program written
+set $\PP$ and the bound \eqref{eq:smax} were derived again in a separate AI-assisted check. Two things
+changed from version 1.0. First, the hypothesis of Theorem~\ref{thm:local} on the par limit was not sufficient in
+version 1.0: it asked only that the limit be slack for a book of bills. It has been corrected; the limit must be slack
+at a book whose shares attain the minimum. Second, the proofs that were outlined in version 1.0, Steps 4 and 5 of the
+proof of Theorem~\ref{thm:local} and the arguments of Appendix~\ref{app:sharp}, are now given in full. No number
+changed. A program written
 independently of the original programs solves the exact problems with bills, with one later zero
 and with books in fixed proportions in 50-digit arithmetic, by two separate methods, and confirms the
 formula in the limit and every number of Table~\ref{tab:pulse} for the books it
@@ -766,20 +786,20 @@ bootstrap of its own with other random numbers; all its checks pass (Appendix~\r
 original programs were run again and reproduce their saved outputs. The interval bounds of
 Section~\ref{sec:finite} and of Appendix~\ref{app:certificate} come from those programs; their logic was
 examined, but they were not derived again line by line. The proof of Proposition~\ref{prop:floor} was checked and
-written out again step by step; its constants are not tracked. The statements of Appendix~\ref{app:sharp}
-are given with outlines of proof; the structure of these outlines was checked, and their estimates were not
-expanded. Each reference was checked against the
+written out again step by step; its constants are not computed. The proofs of Appendices~\ref{app:exact}
+and~\ref{app:sharp} are accompanied by numerical tests of their inequalities, of the plans they construct and
+of the rates they claim (Appendix~\ref{app:replication}). Each reference was checked against the
 record of its publisher or registry.
 
 Six limits should be kept in mind. First, the results are for one economy: log consumption, linear
 production, a proportional labour tax, real debt, commitment, two equally likely states and a single date
-of news. Second, the formula is local, and the passage to the exact problem is proved only in outline;
-the exact computations cover particular books and sizes. Third, the calibration translates a reduced-form
+of news. Second, the formula is local: the theorem gives no bound on the remainder at a given shock size,
+and the horizon is fixed as the shock shrinks; the exact computations cover particular books and sizes. Third, the calibration translates a reduced-form
 response of purchases into the model. It is not a causal estimate of welfare, it depends on the geometric
 extension of the estimated path, and the shares depend on preferences. Fourth, the tests on the two wars
 use realized paths against assumed baselines; they do not identify beliefs at the date of mobilization.
-Fifth, the floor is a rate with an unknown constant, and the sharper rates of Appendix~\ref{app:sharp} rest
-on outlines. Sixth, the face, protection and asset limits are constraints of the model, motivated by
+Fifth, the floor and the sharper rates of Appendix~\ref{app:sharp} are rates with constants that we do not
+compute; the constants of the upper bounds can be large. Sixth, the face, protection and asset limits are constraints of the model, motivated by
 actual rules but not measured from them.
 
 \appendix
@@ -836,9 +856,184 @@ years, three baselines and two denominators. The dollar figures of the narrative
 dollars of the time. The defence share is the series A824RE1A156NBEA of the Bureau of Economic Analysis,
 taken from FRED. It is a check on the direction of the comparison and not a second instrument.
 
+\section{Proof of Theorem~\ref{thm:local}: Steps 4 and 5}\label{app:exact}
+The notation is that of Section~\ref{sec:formula}. The constants $C$ depend on $\beta$, $g$, $\nu$, $\bar n$, $J$,
+$F$ and $\sup_t|a_t|$, not on $\delta$ or $t$, and may change from line to line. All statements are for $\delta>0$
+small enough.
+
+\subsection{Step 4: exact plans that attain the coefficient}
+\emph{A book with slack limits.} Let $p\in\PP$ satisfy the face limit and all asset limits of \eqref{eq:P} with
+strict inequality, and let par be slack at $p$. Put $p_t=0$ for $t>J$ and
+\[
+ d_t=\frac{Hp_t}{w_t}-z .
+\]
+This sequence is bounded, it equals $-z$ after date $J$, and $\sum_tw_td_t^2=T(p)$. For numbers
+$(\alpha,\gamma,\sigma)$ near zero consider the labour plan and the faces
+\begin{equation}\label{eq:explicit}
+ n_{t,s}=n^*_{t,s}+s\,\alpha\,d_t+\gamma,\qquad f_j=(1+\sigma)\,\frac{cH\,p_j}{w_j}.
+\end{equation}
+Let $H_s$ be the discounted surpluses of this plan, $B_s=\sum_jw_jf_j/c_{j,s}$ the value of the book, and
+\[
+ E_1=(H_+-B_+)-(H_--B_-),\qquad E_2=\tfrac12(H_++H_-)-H,\qquad E_3=\tfrac12(B_++B_-)-H .
+\]
+The plan satisfies \eqref{eq:budget} and \eqref{eq:mean} if and only if $E_1=E_2=E_3=0$. The functions $E_i$ are
+twice continuously differentiable in $(\alpha,\gamma,\sigma,\delta)$ near the origin: every term of the sums is a
+smooth function of arguments that stay in a fixed compact set on which $c_{t,s}\ge c/2$, the derivatives up to
+order two are bounded uniformly in $t$, and $\sum_tw_t<\infty$. They vanish at the origin. The derivatives there
+are as follows.
+
+(i) With respect to $\alpha$, labour moves by $sd_t$. As in Step 2,
+$\partial E_1/\partial\alpha=\frac1c\sum_t(Hp_t-zw_t)\,2d_t=2T(p)/c$. The two states enter $E_2$ and $E_3$ with
+opposite signs, so $\partial E_2/\partial\alpha=\partial E_3/\partial\alpha=0$.
+
+(ii) With respect to $\gamma$, both states move alike, so $\partial E_1/\partial\gamma=0$, and
+$\partial E_2/\partial\gamma=-(1+\nu)\bar n^\nu/(1-\beta)=-z/(c(1-\beta))$.
+
+(iii) With respect to $\sigma$, $\partial E_1/\partial\sigma=\partial E_2/\partial\sigma=0$ and $\partial
+E_3/\partial\sigma=H$.
+
+(iv) With respect to $\delta$, Step 2 with $v=0$ gives $\partial E_1/\partial\delta=-A(p)/c$. The first-order
+effects of $\delta$ in the two states are opposite and $k'(0)=0$, so $\partial E_2/\partial\delta=\partial
+E_3/\partial\delta=0$.
+
+The matrix of the derivatives of $(E_1,E_2,E_3)$ with respect to $(\alpha,\gamma,\sigma)$ is triangular with
+diagonal entries $2T(p)/c$, $-z/(c(1-\beta))$ and $H$, none of which is zero. By the implicit function theorem
+there are continuously differentiable functions $\alpha(\delta)$, $\gamma(\delta)$, $\sigma(\delta)$ that solve
+$E=0$, and by (i) to (iv)
+\[
+ \alpha(\delta)=\frac{A(p)}{2T(p)}\,\delta+o(\delta),\qquad \gamma(\delta)=o(\delta),\qquad
+ \sigma(\delta)=o(\delta).
+\]
+\emph{The limits hold.} The faces converge to $cHp_j/w_j$, whose sum is below $F$. All $n_{t,s}$ converge to $\bar
+n$ uniformly in $t$, so $R_{t,s}\to cH$ uniformly in $t$, and for $1\le t\le J$ the value
+$D_{t,s}=R_{t,s}-S_{t,s}$ converges to $cH-\eta cH\sum_{j\ge t}p_j/w_t>-M$. For $t>J$ nothing protected is left
+and $D_{t,s}=R_{t,s}>0$. Par converges to par in the economy without news, uniformly in $t$, and it is slack
+there. So every limit holds for small $\delta$. \emph{The loss.} By \eqref{eq:lossid} and the last sentence of
+Step 1,
+\[
+ V^I-V=\tfrac12\sum_{s,t}w_t\Bigl(\frac h2+O(\delta)\Bigr)\Bigl(\frac{sA(p)d_t}{2T(p)}\,\delta+o(\delta)\Bigr)^2
+ =\frac{h}{2}\,\frac{A(p)^2}{4T(p)^2}\,T(p)\,\delta^2+o(\delta^2)=\frac{hA(p)^2}{8T(p)}\,\delta^2+o(\delta^2),
+\]
+where the errors are uniform in $t$.
+
+\emph{A general book.} Let $\hat p\in\PP$ be a minimizer of $A^2/T$ at which par is slack. For $0<\epsilon<1$
+let $p^\epsilon=(1-\epsilon)\hat p+\epsilon e_0$. It satisfies the face limit strictly, since
+$(1-\epsilon)F/(cH)+\epsilon<F/(cH)$, and the asset limits strictly, since for $t\ge1$ the left side of the last
+condition in \eqref{eq:P} is multiplied by $1-\epsilon$ and the right side is positive. Par is continuous in $p$,
+so it is slack at $p^\epsilon$ for small $\epsilon$. By the first part,
+\[
+ \limsup_{\delta\to0}\frac{V^I(\delta)-V^O_J(\delta)}{\delta^2}\le\frac{hA(p^\epsilon)^2}{8T(p^\epsilon)}
+ \qquad\text{for every small fixed }\epsilon>0 .
+\]
+The left side does not depend on $\epsilon$. Letting $\epsilon\to0$ after $\delta\to0$ and using the continuity of
+$A$ and $T$ gives $hA(\hat p)^2/(8T(\hat p))$ on the right.
+
+\subsection{Step 5: no ordinary plan does better}
+Let $\delta_i\to0$ be a sequence along which $(V^I-V_J^O)/\delta^2$ converges to its lower limit. If that limit is
+infinite there is nothing to prove. Otherwise take for each $i$ an ordinary plan with loss
+$L\le V^I-V^O_J+\delta^3$, so that $L\le C\delta^2$ along the sequence, where this $C$ and those derived from it may
+also depend on the sequence. We drop the index $i$.
+
+\emph{Near and far cells.} Let $r=c/4$. For small $\delta$, $\frac34c\le c^*_{t,s}\le\frac54c$. Call a cell $(t,s)$
+near if $|n_{t,s}-n^*_{t,s}|\le r$ and far otherwise. Consumption between $n^*$ and a near $n$ is at most
+$\frac32c$, so $-\varphi''\ge\mu:=4/(9c^2)$ there and
+\begin{equation}\label{eq:near}
+ \ell_{t,s}\ge\frac\mu2(n_{t,s}-n^*_{t,s})^2\qquad\text{in near cells}.
+\end{equation}
+In a far cell the shortfall of the concave function $\varphi$ at distance $r$ from its maximum, in the direction of
+$n_{t,s}$, is at least $\mu r^2/2$. Hence $\ell_{t,s}\ge\mu r^2/2$. Moreover
+\begin{equation}\label{eq:far}
+ \bigl|n_{t,s}^{1+\nu}-(n^*_{t,s})^{1+\nu}\bigr|\le C\,\ell_{t,s}\qquad\text{in far cells}.
+\end{equation}
+If $n_{t,s}<n^*_{t,s}$ the left side is at most $(n^*_{t,s})^{1+\nu}\le C$ and \eqref{eq:far} follows from
+$\ell_{t,s}\ge\mu r^2/2$. If $n_{t,s}>n^*_{t,s}$, choose $C_0$ with $\log y\le\frac{k_0}{4(1+\nu)}y^{1+\nu}+C_0$ for
+all $y>0$. Since $k\ge\frac34k_0$ for small $\delta$, $\varphi(n;g)\le\log n-\frac{kn^{1+\nu}}{1+\nu}\le
+C_0-\frac{k_0n^{1+\nu}}{2(1+\nu)}$, so $n_{t,s}^{1+\nu}\le C(\ell_{t,s}+1)\le C\ell_{t,s}$, again because
+$\ell_{t,s}\ge\mu r^2/2$.
+
+By \eqref{eq:lossid}, \eqref{eq:near} and \eqref{eq:far},
+\begin{equation}\label{eq:sums}
+ \sum_{\rm near}w_t(n_{t,s}-n^*_{t,s})^2\le C\delta^2,\qquad
+ \sum_{\rm far}w_t\le C\delta^2,\qquad
+ \sum_{\rm far}w_t\bigl|n_{t,s}^{1+\nu}-(n^*_{t,s})^{1+\nu}\bigr|\le C\delta^2 .
+\end{equation}
+The dates $t\le J$ have weight at least $\beta^J$. By the second bound their cells are near for small $\delta$, and
+by the first one $|n_{t,s}-n^*_{t,s}|\le C\delta$ there. The same is true, with a constant that depends on $t$, at
+every fixed date $t$.
+
+\emph{Scaled deviations.} Let $x_{t,s}=\sqrt{w_t}\,(n_{t,s}-n^*_{t,s})/\delta$ in near cells and $x_{t,s}=0$ in far
+cells. By \eqref{eq:sums} the vectors $x$ are bounded in the space $\ell^2$ of square-summable sequences. Along a
+subsequence they converge weakly to some $\bar x\in\ell^2$: every coordinate converges, and inner products with a
+fixed element of $\ell^2$ converge.
+
+\emph{The surpluses.} In a near cell labour stays in a fixed compact subset of $(0,\infty)$, so
+$n^{1+\nu}-(n^*)^{1+\nu}=(1+\nu)(n^*)^\nu(n-n^*)+O((n-n^*)^2)$, and $(n^*)^\nu=\bar n^\nu+O(\delta)$ uniformly. The
+quadratic terms add up to $O(\delta^2)$ by \eqref{eq:sums}. The error in $(n^*)^\nu$ adds at most
+$C\delta\sum_{\rm near}w_t|n-n^*|\le C\delta\,(\sum_tw_t)^{1/2}(\sum_{\rm near}w_t(n-n^*)^2)^{1/2}\le C\delta^2$. The
+far cells add $O(\delta^2)$. With $(1+\nu)\bar n^\nu=z/c$ this gives
+\[
+ H_s-H^*_s=-\frac zc\,\delta\sum_t\sqrt{w_t}\,x_{t,s}+O(\delta^2),\qquad
+ H^*_+-H^*_-=-\frac{2zn_g}{c}\,\delta\sum_tw_ta_t+O(\delta^2),
+\]
+the second by Step 1 and $\partial n^*/\partial g=n_g$. The sequence $(\sqrt{w_t})_t$ is in $\ell^2$. Therefore
+\begin{equation}\label{eq:surlim}
+ \frac c\delta(H_+-H_-)\ \to\ -2zn_g\sum_tw_ta_t-z\sum_t\sqrt{w_t}\,(\bar x_{t,+}-\bar x_{t,-}).
+\end{equation}
+
+\emph{The book.} The faces lie in the compact set $\{f\ge0,\ \sum_{j\le J}f_j\le F\}$, so along a further
+subsequence the numbers $w_jf_j/(cH)$ converge to some $p_j\ge0$. We show $p\in\PP$. Since $c_{j,s}\to c$ for
+$j\le J$ and $H_s\to H$, the budget \eqref{eq:budget} gives $\sum_jp_j=1$. The face limit gives
+$\sum_jp_j/w_j\le F/(cH)$. For $1\le t\le J$, \eqref{eq:sums} implies
+$\sum_{i\ge t}w_i\Psi_{i,s}\to w_tH$, so $R_{t,s}=(c_{t,s}/w_t)\sum_{i\ge t}w_i\Psi_{i,s}\to cH$, and
+$S_{t,s}=\eta(c_{t,s}/w_t)\sum_{j=t}^Jw_jf_j/c_{j,s}\to\eta cH\sum_{j=t}^Jp_j/w_t$. The limit of $D_{t,s}\ge-M$ is
+the last condition in \eqref{eq:P}. So $p\in\PP$.
+
+At the dates $j\le J$, $|c_{j,s}-c|\le C\delta$ and
+$1/c_{j,s}=1/c-(c_{j,s}-c)/c^2+O(\delta^2)$ with $c_{j,s}-c=-(1-n_g)s\,\delta a_j+\delta
+x_{j,s}/\sqrt{w_j}+O(\delta^2)$. Hence
+\begin{equation}\label{eq:booklim}
+ \frac c\delta\sum_{j=0}^Jw_jf_j\Bigl(\frac1{c_{j,+}}-\frac1{c_{j,-}}\Bigr)\ \to\
+ H\sum_{j=0}^Jp_j\Bigl[2(1-n_g)a_j-\frac{\bar x_{j,+}-\bar x_{j,-}}{\sqrt{w_j}}\Bigr].
+\end{equation}
+The left sides of \eqref{eq:surlim} and \eqref{eq:booklim} are equal by \eqref{eq:budget}. Equating the limits gives
+\[
+ \sum_{t\ge0}\frac{Hp_t-zw_t}{\sqrt{w_t}}\,(\bar x_{t,+}-\bar x_{t,-})=A(p),
+\]
+which is \eqref{eq:linear} for $v=\bar x/\sqrt w$. By the Cauchy--Schwarz inequality, as in Step 3,
+$\sum_{s,t}\bar x_{t,s}^2\ge A(p)^2/(2T(p))$.
+
+\emph{The loss.} Fix a date $N$. At the dates $t\le N$ the deviations $n_{t,s}-n^*_{t,s}$ are $O(\delta)$, with a
+constant that depends on $N$, so $w_t\ell_{t,s}=(\frac h2+o(1))\,\delta^2x_{t,s}^2$ there. Dropping the later dates in
+\eqref{eq:lossid} and letting $\delta\to0$ along the subsequence,
+\[
+ \lim\frac{L}{\delta^2}\ \ge\ \frac h4\sum_{t\le N}\sum_s\bar x_{t,s}^2 .
+\]
+Now let $N\to\infty$. Since $L\le V^I-V^O_J+\delta^3$,
+\[
+ \liminf_{\delta\to0}\frac{V^I(\delta)-V_J^O(\delta)}{\delta^2}\ \ge\ \frac h4\cdot\frac{A(p)^2}{2T(p)}\ \ge\
+ \frac h8\min_{p\in\PP}\frac{A(p)^2}{T(p)} .
+\]
+The order of the limits is: first $\delta\to0$ with $N$ fixed, then $N\to\infty$. The par limit was not used for the
+lower bound. \qed
+
+\subsection{A par limit that binds}
+Let the par limit be $\bar B>cH$. In the economy without news par at a book with shares $p$ is the largest over $t$ of
+\[
+ cH\Bigl[\max\Bigl\{1-\frac{\eta}{w_t}\sum_{j=t}^Jp_j,\,0\Bigr\}+\eta\sum_{j=t}^J\frac{p_j}{w_j}\Bigr],\qquad
+ 1\le t\le J,
+\]
+and of $cH$, its value after date $J$. It is at most $cH+\eta F$. It is convex and piecewise linear in $p$ and equals
+$cH$ at $e_0$. Let $\PP'$ be the set of $p\in\PP$ with par at most $\bar B$, again a compact polyhedron. Then
+Theorem~\ref{thm:local} holds with $\PP'$ in place of $\PP$ and without its hypothesis on par. For the upper bound,
+take a minimizer $\hat p$ over $\PP'$; by convexity par at $p^\epsilon$ is at most
+$(1-\epsilon)\bar B+\epsilon cH<\bar B$, so Step 4 applies to $p^\epsilon$. For the lower bound, $D_{t,s}$ and the faces
+of the plans in Step 5 converge to their values in the economy without news at $p$, so the par limit passes to the
+limit and $p\in\PP'$. Step 6 uses only that the set is a compact polyhedron.
+
 \section{Proof of Proposition~\ref{prop:floor}}\label{app:floor}
 Throughout $\nu=1$, constants $C$ may change from line to line, and they depend only on the economy without
-news, the profile and $F$.
+news, the profile and $F$; they do not depend on $\delta$, $\eta$, $M$ or $J$. The order of choice is: first the
+constants $C$, then $\varepsilon$, then $\varepsilon'$, and last the bound below which $\delta$ must lie.
 
 \emph{The indexed plan and an energy inequality.} With $\nu=1$ the indexed plan is
 \[
@@ -870,7 +1065,8 @@ This uses all dates and needs no information on consumption.
 \emph{The asset bound.} Suppose $L\le\varepsilon'\min\{\delta^2,\eta\delta/\BB\}$ for a small
 $\varepsilon'$. Choose the date $K$ with $\beta\varepsilon\,\eta\delta/\BB<\beta^K\le\varepsilon\,
 \eta\delta/\BB$, for a small $\varepsilon$ fixed below, or let $K$ be the last payment date if that is
-earlier. By \eqref{eq:energy}, at each date $j\le K$ the labour of the candidate differs from $n^*$ by at
+earlier. Since $\eta\le1$ and $\BB>1$, the first choice has $K\ge1$ for small $\delta$, so the payments after $K$ are
+protected. By \eqref{eq:energy}, at each date $j\le K$ the labour of the candidate differs from $n^*$ by at
 most $C\sqrt{L/\beta^j}\le C\sqrt{\varepsilon'/\varepsilon}$. For $\varepsilon'$ small relative to
 $\varepsilon$, consumption at these dates is at least $c/2$, and $|q_{j,s}-q^*_{j,s}|\le
 C\sqrt{L/\beta^j}$. With the face condition,
@@ -891,7 +1087,7 @@ assumption on consumption after $K$. Therefore
 \[
  -\Lambda+C(\sqrt L+L)\ \ge\ H_+-H_-=\sum_jw_jf_j(q_{j,+}-q_{j,-})\ \ge\ -CF\sqrt L-2\varepsilon\,\delta .
 \]
-Since $\Lambda\ge C\delta$, choosing $\varepsilon$ small gives $\sqrt L\ge C\delta$, which contradicts
+Write $\Lambda\ge C_\Lambda\delta$ and take $\varepsilon\le C_\Lambda/4$. Then $\sqrt L+L\ge C\delta$, which contradicts
 $L\le\varepsilon'\delta^2$ for small $\varepsilon'$. So $L\ge C\min\{\delta^2,\eta\delta/\BB\}$.
 
 \emph{The maturity bound.} Let the last payment date be $J<\infty$ and suppose $L\le\varepsilon'\delta^2
@@ -935,10 +1131,13 @@ payments. The program checks the face, par and asset limits at every date until 
 remains.
 
 \emph{Indexed plans with nonnegative payments.} Nonnegative payments imply $H_\pm\ge0$. For permanent news
-the best plan has labour constant by state. It is the unrestricted plan if that has $H_+\ge0$, and
-otherwise the plan with $H_+=0$ and $H_-=2H$, that is, labour equal to one in the high state and
+the best plan has labour constant by state: for given $H_s$, replacing squared labour in state $s$ by its
+discounted mean keeps $H_s$ and, by the concavity of $x\mapsto\log(\sqrt x-g)-x/2$, does not lower utility. What is
+left is a concave problem in the two levels of squared labour, whose sum is fixed by \eqref{eq:mean}. It is the unrestricted plan if that has $H_+\ge0$, and
+otherwise, by concavity along that line, the plan at the end point $H_+=0$ and $H_-=2H$, that is, labour equal to one in the high state and
 $\sqrt{1-2(1-\beta)H}$ in the low state. The restriction first binds at a size of
-$\bigl[1-g-n_-(n_--g)\bigr]/(1+n_-)$ with $n_-=\sqrt{1-2(1-\beta)H}$, which is 2.075 points of output. In
+$\bigl[1-g-n_-(n_--g)\bigr]/(1+n_-)$ with $n_-=\sqrt{1-2(1-\beta)H}$, which is 2.075 points of output: there
+$n_+=1$, and $(n_s-g_s)n_s=1/k$ in both states gives $1-g-\delta=n_-(n_--g+\delta)$. In
 the computations both state payments are counted against the face limit at issue. Counting only the state
 that pays gives the same feasible cash flows: a pair of contingent payments can be split into a bill equal
 to the smaller one and a contingent payment in the other state.
@@ -964,113 +1163,265 @@ Maturity ceiling & Lower $M$ & Higher $M$ & Increase in ordinary welfare (log bp
 \end{tabular}
 \end{table}
 
-\section{Sharper rates: statements with outlines of proof}\label{app:sharp}
-This appendix states two refinements of Proposition~\ref{prop:floor}. The arguments are outlines; see
-Section~\ref{sec:ai} for their status. Throughout $\nu=1$, the news is a pulse or another transitory
-nonnegative profile, the original book consists of positive zeros with a bound $F$ on total face that
-leaves slack for a book of bills, and the limit on continuing par is generous. Write $\theta=\beta^J$ for
-the weight of the last payment date, $m=M/c$, $\Delta_q=q^*_{0,+}-q^*_{0,-}=O(\delta)$ for the difference
-of the two states' prices at the news date and $\bar q=\E_sq^*_{0,s}$ for their mean. Let $\ell_{j,s}$ be
-the pointwise loss of \eqref{eq:lossid}. If consumption in a cell is below half its indexed value, then for
-fixed positive constants $\ell_{j,s}\ge b_1$ and $\ell_{j,s}\ge\log(c^*_{j,s}/c_{j,s})-C$; the first
-follows from strict concavity and the second from the logarithm and the boundedness of labour there.
-Together, $\ell_{j,s}\ge b_2[1+\log(c^*_{j,s}/c_{j,s})]$ in such a cell.
+\section{Sharper rates}\label{app:sharp}
+This appendix proves two refinements of Proposition~\ref{prop:floor}. Throughout $\nu=1$, $a_j\in[0,1]$ and
+$\sum_j\beta^ja_j>0$. The face limit is $\sum_jf_j\le F$ with $F>cH$, which implies the weaker condition of
+Proposition~\ref{prop:floor}. The limit on continuing par, if there is one, is at least $(1-\beta)^{-1}+F$; this is what
+we call generous. Write $m=M/c$, $\log_+y=\max\{\log y,0\}$ and
+\[
+ G(w)=w\Bigl[1+\log_+\frac\delta w\Bigr]\quad(w>0),\qquad G(0)=0 .
+\]
+$G$ is continuous and nondecreasing: for $w<\delta$ its derivative is $\log(\delta/w)\ge0$, and for $w\ge\delta$,
+$G(w)=w$. As before $V^O_J$ is the largest expected utility, now read as a supremum when $J=\infty$; a payment date is finite
+in every book we construct. The letters $C,C_1,\dots$ and $b_1,b_2,\dots$ denote positive constants that depend on the
+economy without news, on the profile and on $F$, and on nothing else unless we say so. ``For small $\delta$'' means for
+$\delta$ below such a constant, so the bound on $\delta$ is uniform in $\eta$, $M$ and $J$. The indexed plan satisfies,
+for small $\delta$ and all $j$,
+\begin{equation}\label{eq:base}
+ \tfrac c2\le c^*_{j,s}\le2c,\qquad c^*_{j,+}\le c^*_{j,-},\qquad C_1\delta\le\Lambda\le C_2\delta,\qquad
+ 0\le\Delta_q\le C_2\delta,
+\end{equation}
+where $\Lambda=H^*_--H^*_+$ and $\Delta_q=1/c^*_{0,+}-1/c^*_{0,-}$. The second statement holds because
+$c^*=1/(kn^*)$ and $n^*$ rises with $g$; the third is in Appendix~\ref{app:floor}.
+
+\subsection{Three lemmas for the lower bounds}
+Call a cell $(j,s)$ \emph{low} if $c_{j,s}<c^*_{j,s}/2$.
+
+\begin{lemma}\label{lem:point}
+In a low cell $\ell_{j,s}\ge b_2\bigl[1+\log(c^*_{j,s}/c_{j,s})\bigr]$.
+\end{lemma}
+\begin{proof}
+Since $\varphi''\le-k$ and $|n_{j,s}-n^*_{j,s}|\ge c^*_{j,s}/2\ge c/4$, we have $\ell_{j,s}\ge kc^2/32\ge b_1:=k_0c^2/64$ for
+small $\delta$. Also
+\[
+ \ell_{j,s}=\log\frac{c^*_{j,s}}{c_{j,s}}-\frac k2\bigl[(n^*_{j,s})^2-n_{j,s}^2\bigr]\ge
+ \log\frac{c^*_{j,s}}{c_{j,s}}-C_0,\qquad C_0:=k_0 ,
+\]
+because $\frac k2(n^*_{j,s})^2\le k_0$ for small $\delta$. Take the weighted mean of the two bounds with weights $1-b_2$
+and $b_2$, where $b_2=b_1/(1+b_1+C_0)$. It is $\ell_{j,s}\ge b_2\log(c^*/c)+(1-b_2)b_1-b_2C_0$, and
+$(1-b_2)b_1-b_2C_0=b_2$ by the choice of $b_2$.
+\end{proof}
+
+\begin{lemma}\label{lem:lowcells}
+There are positive constants $\varepsilon_1,b_3$ such that, for small $\delta$, every ordinary plan with loss
+$L\le\varepsilon_1\delta^2$ satisfies
+\[
+ \sum_{j:\,(j,-)\ {\rm low}}\frac{w_jf_j}{c_{j,-}}\ \ge\ b_3\,\delta .
+\]
+\end{lemma}
+\begin{proof}
+By the fiscal side of Appendix~\ref{app:floor}, $H_--H_+\ge\Lambda-C(\sqrt L+L)$, so with \eqref{eq:base} and
+$\varepsilon_1$ small $H_--H_+\ge\frac12C_1\delta$. With $q=1/c$ and $q^*=1/c^*$ the budgets give
+\[
+ \tfrac12C_1\delta\le\sum_jw_jf_j(q_{j,-}-q_{j,+})
+ =\sum_jw_jf_j\bigl[(q_{j,-}-q^*_{j,-})-(q_{j,+}-q^*_{j,+})+(q^*_{j,-}-q^*_{j,+})\bigr].
+\]
+The last bracketed difference is at most zero by \eqref{eq:base}. In a cell that is not low,
+$|q-q^*|=|c-c^*|/(cc^*)\le2|n-n^*|/(c^*)^2\le C\sqrt{L/w_j}$ by \eqref{eq:energy}. These cells together contribute at most
+$C\sqrt L\sum_j\sqrt{w_j}f_j\le CF\sqrt L\le CF\sqrt{\varepsilon_1}\,\delta$. In a low cell of the high state
+$q_{j,+}>q^*_{j,+}$, so its contribution is negative. In a low cell of the low-spending state
+$q_{j,-}-q^*_{j,-}\le q_{j,-}$. For $\varepsilon_1$ small the claim holds with $b_3=C_1/4$.
+\end{proof}
+
+\begin{lemma}\label{lem:onecell}
+Let $b>0$ be fixed. If a plan has a low cell $(j,-)$ with $w_j/c_{j,-}\ge b\delta$, then $L\ge C_bG(w_j)$, where $C_b>0$
+depends also on $b$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:base}, $c^*_{j,-}/c_{j,-}\ge b'\delta/w_j$ with $b'=\min\{bc/2,1\}$. In a low cell the ratio is also above
+$2$, so $\log(c^*/c)\ge\log_+(b'\delta/w_j)$. By \eqref{eq:lossid} and Lemma~\ref{lem:point},
+$L\ge\frac12w_j\ell_{j,-}\ge\frac12b_2w_j[1+\log_+(b'\delta/w_j)]$. Finally, for $y>0$,
+\[
+ 1+\log_+y\le1+\log\tfrac1{b'}+\log_+(b'y)\le\bigl(1+\log\tfrac1{b'}\bigr)\bigl(1+\log_+(b'y)\bigr),
+\]
+so the claim holds with $C_b=\frac12b_2/(1+\log(1/b'))$.
+\end{proof}
+
+\subsection{A family of exact plans for the upper bounds}
+Put $\phi=\min\{(F-cH)/2,\,c/4\}$ and $h_0=H/2$. Consider a book of a bill with face $b$ and one zero with face $\phi$ at
+a date $N\ge2$, and write $\theta=\beta^N$. For $x>0$ let
+\[
+ \tau(x)=\frac{\theta\phi}{c^*_{N,+}}+x,\qquad c_N(x)=\frac{\theta\phi}{\tau(x)} .
+\]
+$\tau$ will be the value of the zero in the low-spending state and $\theta\phi/c^*_{N,+}$ its value in the high one. By
+\eqref{eq:base}, $c_N(x)<c^*_{N,+}\le c^*_{N,-}$. For $2\le j<N$ let $c_j(x)\in(0,c^*_{j,-}]$ be continuous in $x$. The plan
+is as follows.
+
+(a) In the high state consumption is $c^*_{j,+}$ at every date except date $1$.
+
+(b) In the low state consumption is $c_j(x)$ for $2\le j\le N$ and $c^*_{j,-}$ at every other date except date $1$. Let
+$P(x)=\sum_{j=2}^N\beta^j\bigl[(n^*_{j,-})^2-n_j(x)^2\bigr]\ge0$ with $n_j(x)=c_j(x)+g_{j,-}$.
+
+(c) At date $1$ squared labour is $(n^*_{1,s})^2+P(x)/(2\beta)$ in both states.
+
+(d) With $\bar q=\frac12(1/c^*_{0,-}+1/c^*_{0,+})$ the bill is $b(x)=\bigl(H-\theta\phi/c^*_{N,+}-x/2\bigr)/\bar q$.
+
+\begin{lemma}\label{lem:plan}
+There are constants $C_3,C_4$ such that the following holds for small $\delta$. Suppose $\theta\le\delta$, $\eta\le\delta$
+and $P(x)\le\delta$ for all $x\in[\Lambda,C_3\delta]$.
+
+(i) There is $x\in[\Lambda,C_3\delta]$ for which the plan satisfies \eqref{eq:budget} and \eqref{eq:mean} exactly. For
+this $x$, $b(x)>0$, $\tau(x)\le C_4\delta$, the face and par limits hold, and the asset limit holds in the high state.
+
+(ii) The asset limit holds in the low state if at every date $1\le t\le N$ either
+\[
+ \frac{\eta\,\tau(x)}{\beta^t}\le h_0\qquad\text{or}\qquad c_{t,-}\,\frac{\eta\,\tau(x)}{\beta^t}\le M .
+\]
+
+(iii) The loss of the plan is at most $\frac12\sum_{j=2}^N\beta^j\log\bigl(c^*_{j,-}/c_j(x)\bigr)+CP(x)^2$.
+\end{lemma}
+\begin{proof}
+(i) The discounted surpluses of the plan are $H_+=H^*_+-P/2$ and $H_-=H^*_-+P/2$: in each state date $1$ lowers them by
+$\beta\cdot P/(2\beta)$, and in the low state the dates $2$ to $N$ raise them by $P$. So \eqref{eq:mean} holds for every
+$x$. The values of the book are $b/c^*_{0,+}+\theta\phi/c^*_{N,+}$ and $b/c^*_{0,-}+\tau(x)$. Their mean is
+$b\bar q+\theta\phi/c^*_{N,+}+x/2=H$ by (d). Both budgets therefore hold if and only if the differences between the states
+agree, $\Lambda+P(x)=x-b(x)\Delta_q$, that is
+\begin{equation}\label{eq:root}
+ x=\Lambda+P(x)+b(x)\Delta_q .
+\end{equation}
+By \eqref{eq:base}, $\bar q\ge1/(2c)$, so $b(x)\le2cH$. Let $C_3=C_2+1+2cHC_2$. For $x\le C_3\delta$ and small
+$\delta$, $\theta\phi/c^*_{N,+}+x/2\le\delta/2+C_3\delta/2<H$, using $\phi/c^*_{N,+}\le(c/4)/(c/2)$; so $b(x)>0$. At
+$x=\Lambda$ the right side of \eqref{eq:root} is at least the left side. At $x=C_3\delta$ it is at most
+$C_2\delta+\delta+2cHC_2\delta=C_3\delta$. Both sides are continuous, so there is a root. There
+$\tau\le\delta/2+C_3\delta\le C_4\delta$ with $C_4=C_3+1$.
+
+The total face is $b+\phi\le H/\bar q+(F-cH)/2$, and $H/\bar q\to cH$, so it is below $F$ for small $\delta$. All squared
+labour in the plan is at most $\max_{j,s}(n^*_{j,s})^2+\delta/(2\beta)$, which is below $(1+\bar n^2)/2<1$ for small
+$\delta$. So at every date the remaining surpluses in units of marginal utility, $r_{t,s}=R_{t,s}/c_{t,s}$, satisfy
+\begin{equation}\label{eq:remain}
+ h_0=\frac{1-\bar n^2}{2(1-\beta)}\le r_{t,s}\le\frac1{1-\beta} .
+\end{equation}
+Since $c_{t,s}<n_{t,s}<1$, a residual bill is at most $R_{t,s}\le(1-\beta)^{-1}$, and par is at most $(1-\beta)^{-1}+\eta\phi$.
+So the par limit holds. In the high state the protected claim at $t\le N$ is worth
+$\eta\theta\phi/(\beta^tc^*_{N,+})\le\eta/2\le h_0$ in units of marginal utility, so $D_{t,+}\ge0$.
+
+(ii) In the low state the protected claim at date $t\le N$ is worth $S_{t,-}=c_{t,-}\eta\tau/\beta^t$, so
+$D_{t,-}=c_{t,-}(r_{t,-}-\eta\tau/\beta^t)$. Under the first condition this is nonnegative by \eqref{eq:remain}; under the
+second it is at least $-M$. After date $N$ nothing is outstanding.
+
+(iii) At the dates $2\le j\le N$ of the low state $n_j\le n^*_{j,-}$, so
+$\ell_{j,-}=\log(c^*_{j,-}/c_j)-\frac k2[(n^*_{j,-})^2-n_j^2]\le\log(c^*_{j,-}/c_j)$. At date $1$ labour differs from $n^*$ by
+at most $CP$ and $\varphi''$ is bounded there, so the loss of both states is at most $CP^2$. At all other cells the loss is
+zero. The claim is \eqref{eq:lossid}.
+\end{proof}
+
+Let $K_1=\max\{1,\,C_4/(\beta h_0)\}$. We use two versions of the plan.
+
+\emph{Version I: only the last date is changed,} $c_j(x)=c^*_{j,-}$ for $2\le j<N$. Suppose
+$\beta K_1\eta\delta\le\theta\le\delta$ and $\eta\le\delta$. Then $P\le\beta^N=\theta\le\delta$, and for $t\le N$,
+$\eta\tau/\beta^t\le C_4\eta\delta/\theta\le C_4/(\beta K_1)\le h_0$. So all limits hold, for every $M\ge0$. Since
+$c^*_{N,-}/c_N=c^*_{N,-}\tau/(\theta\phi)\le2cC_4\delta/(\phi\theta)$, the loss is at most
+\begin{equation}\label{eq:verone}
+ \tfrac12\theta\Bigl[\log_+\frac{2cC_4}\phi+\log\frac\delta\theta\Bigr]+C\theta^2\ \le\ C\,G(\theta).
+\end{equation}
+
+\emph{Version II: consumption is also reduced before the last date.} Let $M>0$, $0<\eta\le\delta$ and $\eta\phi\le M/2$.
+Let $K$ be the first date with $\beta^K<\beta K_1\eta\delta$. For small $\delta$, $K_1\eta\delta\le1$, so $K\ge2$. Suppose
+$N\ge K$. Put
+\[
+ c_j(x)=c^*_{j,-}\quad(2\le j<K),\qquad
+ c_j(x)=\min\Bigl\{c^*_{j,-},\,\frac{M\beta^j}{2\eta\,\tau(x)}\Bigr\}\quad(K\le j<N).
+\]
+Then $P\le\sum_{j\ge K}\beta^j\le\beta K_1\eta\delta/(1-\beta)\le\delta$ for small $\delta$, and
+$\theta\le\beta^K\le\delta$. The limits hold: for $t<K$, $\eta\tau/\beta^t\le C_4\eta\delta/(\beta K_1\eta\delta)\le h_0$; for
+$K\le t<N$, $c_t\eta\tau/\beta^t\le M/2$; and at $t=N$, $c_N\eta\tau/\beta^N=\eta\phi\le M/2$. For the loss, let $j=K+i<N$.
+Since $K$ is the first such date, $\beta^K\ge\beta^2K_1\eta\delta$, and
+\[
+ \log\frac{c^*_{j,-}}{c_j}\le\log_+\frac{4c\,\eta C_4\delta}{M\beta^{K+i}}\le\log_+\frac{4C_4}{m\,\beta^2K_1}+i\,|\log\beta|
+ \le C+\log_+\frac1m+i\,|\log\beta| .
+\]
+Because $\sum_i\beta^i(1+i|\log\beta|)<\infty$ and $\beta^K<\beta K_1\eta\delta$, these dates cost at most
+$C\eta\delta[1+\log_+(1/m)]$. The last date costs at most $CG(\theta)$, as in \eqref{eq:verone}, and
+$CP^2\le C(\eta\delta)^2$. So the loss is at most
+\begin{equation}\label{eq:vertwo}
+ C\,\eta\delta\Bigl[1+\log_+\frac1m\Bigr]+C\,G(\theta).
+\end{equation}
 
 \subsection{The joint rate with positive asset capacity}
-\emph{Statement.} Suppose $M$ lies in a compact interval of positive numbers. Then the loss is of order
+\begin{proposition}[Joint rate]\label{prop:joint}
+Let $0<M_1\le M\le M_2$, $\eta\in[0,1]$ and $J\in\{0,1,2,\dots\}\cup\{\infty\}$, and let $\theta=\beta^J$, with $\theta=0$ for
+$J=\infty$. For small $\delta$ the loss $V^I(\delta)-V^O_J(\delta)$ lies between two positive multiples of
 \begin{equation}\label{eq:joint}
  \min\Bigl\{\delta^2,\ \frac{\eta\delta}{\BB}+\theta\bigl[1+\log_+(\delta/\theta)\bigr]\Bigr\}.
 \end{equation}
-The constants need not be uniform as $M$ tends to zero or as $F$ approaches the face of the bill book.
+The multiples and the bound on $\delta$ depend on the economy without news, the profile, $F$, $M_1$ and $M_2$, but not on
+$\eta$ or $J$.
+\end{proposition}
+The constants need not be uniform as $M_1$ tends to zero or as $F$ approaches $cH$.
+\begin{proof}
+\emph{Lower bound.} Let $L$ be the loss of an ordinary plan. By Proposition~\ref{prop:floor},
+$L\ge C\min\{\delta^2,\eta\delta/\BB\}$; for $\eta=0$ this is trivial. We show also $L\ge C\min\{\delta^2,G(\theta)\}$. For
+$J=\infty$ this is trivial. Let $J<\infty$ and $L\le\varepsilon_1\delta^2$. By Lemma~\ref{lem:lowcells} and $\sum_jf_j\le F$
+some low cell $(j,-)$ with $j\le J$ has $w_j/c_{j,-}\ge(b_3/F)\delta$. By Lemma~\ref{lem:onecell} and the monotonicity of $G$,
+$L\ge CG(w_j)\ge CG(\theta)$. Adding the two bounds, and using $\min\{u,v\}+\min\{u,v'\}\ge\min\{u,v+v'\}$ for nonnegative
+numbers, gives the lower bound.
 
-\emph{Lower bound (outline).} The asset term is Proposition~\ref{prop:floor}. For the maturity term,
-suppose the loss is too small to be of order $\delta^2$. Cells with consumption at least half the indexed
-value supply at most $CF\sqrt L$ of the missing transfer, as in Appendix~\ref{app:floor}. The rest must
-come from cells of the low-spending state with smaller consumption. One of them must have
-$w_j/c_{j,s}\ge C\delta/F$ with $w_j=\beta^j\ge\theta$, since otherwise the sum over the faces cannot be of
-order $\delta$. Its pointwise loss is at least $b_2[1+\log(c^*/c)]$, and multiplying by $w_j$ bounds the
-loss below by a constant times $w_j[1+\log_+(\delta/w_j)]$, which is nondecreasing in $w_j$.
-
-\emph{Upper bound (outline).} Bills handle horizons at which $\theta$ is not small relative to $\delta$.
-At longer horizons use a bill and a small positive face $\phi$ at the last date, of which $\eta\phi$ stays
-in place. The high-spending state keeps its indexed continuation consumption $c$. Let $x$ be the additional
-value, in units of marginal utility at the news date, that the far zero must have in the low-spending
-state, on top of its common value $\theta\phi/c$. At the last date choose consumption
-$\theta\phi/(\theta\phi/c+x)$ in the low state. At the earlier dates of the low state, from the third on,
-choose
-\[
- c_j=\min\Bigl\{c,\ \frac{\bar M\beta^j}{\eta(\theta\phi/c+x)}\Bigr\},\qquad 0<\bar M<M,
-\]
-so that the protected claim is worth at most $\bar M$ at every such date; at the last date protection
-requires only $\eta\phi\le\bar M$. Consumption starts to fall at a weight of order $\eta\delta/\bar M$ and
-then falls geometrically, so the loss before the last date is a discounted sum of terms that grow linearly
-in the distance from that start, which is $O(\eta\delta/\bar M)$. The loss at the last date is
-$O(\theta[1+\log_+(\delta/\theta)])$. For exact funding, let $P(x)$ be the discounted fall of squared
-labour in the low state on these dates, and add $P(x)/(2\beta)$ to squared labour at date 1 in both states,
-which keeps the mean. The bill face is $b=(H-\theta\phi/c-x/2)/\bar q>0$, and the difference of the two
-budgets is the equation $x=\Lambda+P(x)+b\,\Delta_q$. Its right side exceeds the left at $x=\Lambda$ and
-falls short of it at $x=C\delta$ for a large fixed $C$, because $P(x)\le C'[\eta(x+\theta)/\bar M+\theta]$
-and $b\,\Delta_q=O(\delta)$; continuity gives a root. The common adjustment at date 1 costs $O(P(x)^2)$.
-The residual bills never fall below $-M$, and since $0<n<1$ in the construction, positive bills are
-bounded, so a generous par limit holds. Taking the better of this plan and bills gives \eqref{eq:joint}.
+\emph{Upper bound.} If $\eta\ge\delta$ or $\theta\ge\delta^2$, then \eqref{eq:joint} is at least
+$\delta^2/\BB\ge\delta^2/((1-\beta)^{-1}+M_2/c)$, and bills give a loss of at most $C\delta^2$ by the last part of
+Appendix~\ref{app:floor}. Let $\eta<\delta$ and $\theta<\delta^2$. For small $\delta$ this implies $J\ge2$, and
+$\eta\phi\le\delta c/4\le M_1/2$. If $J<\infty$ take $N=J$. When $\theta\ge\beta K_1\eta\delta$ use version I; the loss is at
+most $CG(\theta)$. When $\theta<\beta K_1\eta\delta$ we have $\eta>0$ and $J\ge K$; use version II, whose loss is at most
+$C\eta\delta[1+\log_+(c/M_1)]+CG(\theta)$. Let $J=\infty$. For $\eta>0$ use version II with finite $N\ge K$, and for $\eta=0$ version I with finite $N$. As
+$N\to\infty$, $G(\beta^N)\to0$, so the greatest lower bound of the losses is at most $C\eta\delta[1+\log_+(c/M_1)]$.
+Since $\BB\le(1-\beta)^{-1}+M_2/c$, $\eta\delta\le C\eta\delta/\BB$. So in every case the loss is at most a constant
+times $\eta\delta/\BB+G(\theta)$. The better of this plan and bills gives the upper bound.
+\end{proof}
 
 \subsection{Vanishing protection and asset capacity}
-\begin{proposition}[Zero-asset boundary; outline of proof]\label{prop:zero}
-Let the news be transitory, the horizon unrestricted and the limit on continuing par generous. Uniformly
-for small $\delta>0$, small $\eta>0$ and $m=M/c\in[0,1]$, the smallest loss is of order
+\begin{proposition}[Zero-asset boundary]\label{prop:zero}
+Let the horizon be unrestricted. For small $\delta$, uniformly in $\eta\in(0,1]$ and $m=M/c\in[0,1]$, the smallest loss lies
+between two positive multiples of
 \[
- \min\Bigl\{\delta^2,\ \eta\delta\Bigl[1+\log\frac1{\max\{\eta,m\}}\Bigr]\Bigr\},
+ \min\Bigl\{\delta^2,\ \eta\delta\Bigl[1+\log\frac1{\max\{\eta,m\}}\Bigr]\Bigr\}.
 \]
-with constants that depend on the economy without news and on the face room. A zero asset limit is
+The multiples and the bound on $\delta$ depend on the economy without news, the profile and $F$. A zero asset limit is
 allowed.
 \end{proposition}
+\begin{proof}
+\emph{Lower bound.} Let a plan have loss $L\le\varepsilon_1\delta^2$. Fix $\epsilon\in(0,1)$ with
+$b_3/(2\epsilon)-(1-\beta)^{-1}\ge8$, and let $K$ satisfy $\beta\epsilon\eta\delta<w_K\le\epsilon\eta\delta$; for small
+$\delta$, $K\ge1$. By Lemma~\ref{lem:lowcells} the low cells $(j,-)$ carry $\sum w_jf_j/c_{j,-}\ge b_3\delta$. So at least one of
+two cases holds.
 
-\emph{Lower bound (outline).} Assume $L<c_1\delta^2$ for a small $c_1$. Choose $K\ge1$ with
-$\beta\epsilon\eta\delta<w_K\le\epsilon\eta\delta$. By the fiscal bound of Appendix~\ref{app:floor} the
-book must still supply at least $\Lambda/2$. Cells $j\le K$ with consumption at least half the indexed
-value supply at most $C\sqrt L$. So, for a fixed $b>0$, either the cells $j\le K$ with smaller consumption
-carry value at least $b\delta$, or the payments after $K$ do, in one of the states. In the first case some
-such cell has $w_j/c_{j,s}\ge b\delta/(2F)$, and its pointwise loss gives $L\ge
-C_1w_j[1+\log_+(\delta/w_j)]$; since $w_j\ge w_K>\beta\epsilon\eta\delta$ this is at least
-$C_2\eta\delta[1+\log(1/\eta)]$. In the second case the protected part gives
-$S_K/c_K\ge b\eta\delta/(2w_K)\ge b/(2\epsilon)$. Choose $\epsilon$ so that
-$b/(2\epsilon)-(1-\beta)^{-1}\ge8$. Then $S_K/c_K\le(1-\beta)^{-1}+M/c_K$ forces $c_K\le M/8$, which is
-impossible for $M=0$; otherwise the pointwise bounds at $K$ give $L\ge C_3\eta\delta[1+\log(1/m)]$. The
-smaller of the two cases, together with the case $L\ge c_1\delta^2$, is the lower bound.
+\emph{Case 1: the low cells with $j\le K$ carry at least $b_3\delta/2$.} Since $\sum_jf_j\le F$, one of them has
+$w_j/c_{j,-}\ge b_3\delta/(2F)$. By Lemma~\ref{lem:onecell} and the monotonicity of $G$,
+\[
+ L\ge CG(w_K)\ge CG(\beta\epsilon\eta\delta)=C\beta\epsilon\,\eta\delta\Bigl[1+\log\frac1{\beta\epsilon\eta}\Bigr]
+ \ge C'\eta\delta\Bigl[1+\log\frac1\eta\Bigr].
+\]
 
-\emph{Upper bound (outline).} Use the construction of the previous subsection: a bill and one distant zero
-of face $\phi>0$, smaller than the spare face and than $c/4$, with the common labour adjustment at date
-1. Write $\tau=\theta\phi/c+x$ for the value of the far zero in the low state. For $x\in[\Lambda,C\delta]$
-consumption at the last date in the low state is $\theta\phi/\tau\le c$. All labour stays below a constant
-$n_{\max}<1$, so the remaining surpluses are at least $h_{\min}=(1-n_{\max}^2)/(1-\beta)>0$ in units of
-marginal utility at every date. The bill $b(x)=(H-\theta\phi/c-x/2)/\bar q$ is positive and keeps face
-slack. The paths below give $P(x)\le C_4K_0\eta\delta$ for a fixed $K_0$; choosing $K_0$ large and then
-$\eta$ small so that $C_4K_0\eta<1/2$, the equation $x=\Lambda+P(x)+b(x)\Delta_q$ has a root in
-$[\Lambda,C\delta]$.
+\emph{Case 2: the low cells with $j>K$ carry at least $b_3\delta/2$.} These payments are still protected at date $K$. In units
+of marginal utility at date $K$ the protected claim is worth
+\[
+ \frac{S_{K,-}}{c_{K,-}}\ge\frac\eta{w_K}\sum_{j>K}\frac{w_jf_j}{c_{j,-}}\ge\frac{\eta}{\epsilon\eta\delta}\cdot\frac{b_3\delta}2
+ =\frac{b_3}{2\epsilon}.
+\]
+The asset limit gives $S_{K,-}\le R_{K,-}+M\le c_{K,-}/(1-\beta)+M$. Hence $M/c_{K,-}\ge b_3/(2\epsilon)-(1-\beta)^{-1}\ge8$. For
+$M=0$ this is impossible, so Case 2 does not occur. For $M>0$, $c_{K,-}\le M/8=mc/8\le c/8<c^*_{K,-}/2$, so the cell $(K,-)$ is
+low, and $c^*_{K,-}/c_{K,-}\ge(c/2)(8/(mc))=4/m$. By \eqref{eq:lossid} and Lemma~\ref{lem:point},
+\[
+ L\ge\tfrac12w_Kb_2\Bigl[1+\log\frac4m\Bigr]\ge C\eta\delta\Bigl[1+\log\frac1m\Bigr].
+\]
+In both cases $L\ge C\eta\delta[1+\log(1/\max\{\eta,m\})]$. If $L>\varepsilon_1\delta^2$ the bound holds as well.
 
-If $m\le\eta$, choose the maturity with $\theta\in[\beta K_0\eta\delta,K_0\eta\delta]$ and change only the
-last low-state consumption, apart from the common adjustment. At every earlier date the protected claim is
-worth at most $\eta\tau/\theta\le\eta\phi/c+C/(\beta K_0)$ in units of marginal utility, less than
-$h_{\min}$ for large $K_0$ and small $\eta$, so all residual bills are nonnegative. The loss at the last
-date is $O(\theta[1+\log_+(\delta/\theta)])=O(\eta\delta[1+\log(1/\eta)])$.
-
-If $m\ge\eta$, let $K$ be the first date with $w_K<K_0\eta\delta$ and choose the maturity $j_N>K$ with
-$\theta\in[\beta(\eta\delta)^2,(\eta\delta)^2]$. From $K$ to $j_N-1$ set low-state consumption to
-$\min\{c,Mw_j/(2\eta\tau)\}$. Before $K$ the protected claim is worth at most $\eta\tau/(K_0\eta\delta)$,
-less than $h_{\min}$ for large $K_0$. From $K$ on it is worth at most $M/2$ in goods, and at maturity it
-is $\eta\phi\le M/2$. The high state stays at reference consumption and meets the same limit. The changed
-dates have total weight at most $K_0\eta\delta/(1-\beta)$, which gives the bound on $P(x)$. For
-$j=K+r<j_N$, $\log(c/c_j)\le C_5+\log(1/m)+r|\log\beta|$, and summing the geometric series gives a loss of
-$O(\eta\delta[1+\log(1/m)])$; the loss at the maturity date is $O(\eta\delta)$ with this choice of
-$\theta$. Positive residual bills are bounded by $\sup_jc_j/(1-\beta)$, so a generous par limit holds. In
-both cases take the better of this plan and bills.
+\emph{Upper bound.} If $\eta\ge\delta$ the claimed order is at least $\delta^2$ and bills suffice. Let $\eta<\delta$. If
+$m\le\eta$, choose $N$ with $\beta K_1\eta\delta\le\beta^N<K_1\eta\delta$. For small $\delta$ this is at most $\delta$ and
+$N\ge2$. Version I needs no public assets, and by \eqref{eq:verone} its loss is at most
+\[
+ CG(\theta)\le CG(K_1\eta\delta)\le CK_1\eta\delta\Bigl[1+\log\frac1\eta\Bigr],
+\]
+using $K_1\ge1$. If $m>\eta$, choose $N$ with $\beta(\eta\delta)^2\le\beta^N<(\eta\delta)^2$. For small $\delta$,
+$(\eta\delta)^2<\beta^2K_1\eta\delta\le\beta^K$, so $N>K$; and $\eta\phi\le\eta c/4<mc/4=M/4$. Version II applies, and by
+\eqref{eq:vertwo} its loss is at most $C\eta\delta[1+\log(1/m)]+CG((\eta\delta)^2)$. The last term is at most
+$C(\eta\delta)^2[1+\log(1/(\eta^2\delta))]\le C\eta\delta$. In both cases take the better of this plan and bills.
+\end{proof}
 
 \subsection{Two qualifications}
 The results are for real debt. A nominal bond is a different object: if monetary policy can choose the
 price level by state at the payment date without a direct real cost, a protected nominal face can deliver
 different real values in the two states while being paid in full in currency. The floor therefore cannot be
 read off the nominal text of a debt contract without a model of prices. The results are also for log
-consumption and quadratic disutility of labour. With other preferences the direction in which the
+consumption and quadratic disutility of labour, and for $a_j\ge0$. With other preferences the direction in which the
 surpluses and the prices of the book move with spending has to be checked; the argument uses that they
 move in opposite directions.
 
@@ -1091,6 +1442,17 @@ Table~\ref{tab:finite} its exact losses under bills agree with the table to the 
 exact gains from a zero at year 29 lie inside the certified intervals. Its bootstrap intervals for the
 share are 3.1 to 18.1 percent with blocks of 24 quarters and 2.9 to 17.9 percent with blocks of 40, close to those of the paper, as they should be with
 other random numbers. All its checks pass.
+
+\emph{Tests of the proofs.} The folder \texttt{code/proof\_checks} contains two short programs written with the proofs of
+Appendices~\ref{app:exact} and~\ref{app:sharp}. The first, \texttt{test\_theorem.py}, solves the exact problem numerically over labour at every date and over all books, with
+the face and asset limits imposed, for ten combinations of preferences, profile and limits, some of them binding. At a shock of
+$0.1$ point the loss differs from the formula by at most $0.11$ percent. It also solves for the explicit plans of
+Appendix~\ref{app:exact} at 40 random books. The second, \texttt{test\_rates.py}, tests the pointwise inequalities on random
+cells, builds the plans of Appendix~\ref{app:sharp} for four profiles, including permanent news, and shock sizes from
+$10^{-3}$ to $10^{-6}$, checks both budgets and every limit at every date, and finds that the ratio of their loss to the
+claimed rate does not grow as the shock shrinks. In an economy with $\beta=.5$ it also minimizes the loss numerically over all plans and all positive books, at 36
+combinations of $\delta$, $\eta$, $M$ and $J$. At the 24 of them with $M>0$ the ratio of the smallest loss found to \eqref{eq:joint} lies between $0.48$ and
+$8.6$; at the longest horizon, for all values of $M$, its ratio to the order in Proposition~\ref{prop:zero} lies between $0.68$ and $14.3$. These are tests and not proofs; the numerical optimum is a local one.
 
 \emph{The original programs.} \texttt{code/replication/verify\_all.py} runs the calibration, the
 two resampling exercises, the episode tests, the vertex enumeration in rational arithmetic, the exact

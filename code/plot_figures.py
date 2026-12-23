@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 BETA, G0, DEBT, NU = 0.97, 0.20, 0.60, 1.0
-BLUE, BROWN = "#174f70", "#87653f"
+BLACK, GREY = "#000000", "#808080"
 
 
 def reference():
@@ -47,14 +47,15 @@ def profiles(src, out):
     rows = json.load(open(src))["rows"]
     full, post = rows[0], rows[1]
     fig, ax = plt.subplots(figsize=(5.9, 2.7), layout="constrained")
-    for row, label, col in ((full, "Full sample", BLUE), (post, "Sample from 1947", BROWN)):
+    for row, label, col, mark, line in ((full, "Full sample", BLACK, "o", "-"),
+                                        (post, "Sample from 1947", GREY, "s", ":")):
         a = np.array(row["annual"])
         p = row["peak"]
         x = np.arange(len(a))
-        ax.plot(x, a / a[p], marker="o", ms=3.5, color=col, label=label)
+        ax.plot(x, a / a[p], marker=mark, ls=line, ms=3.5, color=col, label=label)
         if row is full:
             ax.plot(x[p:], row["rho"] ** (x[p:] - p), "--", lw=1.5, color=col, label="Full sample: fitted decline")
-    ax.axhline(0, color="#72787a", lw=0.6)
+    ax.axhline(0, color="#777777", lw=0.6)
     ax.set(xlabel="Years after the news (year 0 is the year of the news)", ylabel="Response / own peak",
            xticks=range(10))
     ax.spines[["top", "right"]].set_visible(False)
@@ -66,8 +67,8 @@ def persistence(out):
     rho = np.linspace(0, 1, 401)
     y = 100 * np.array([share(r) for r in rho])
     fig, ax = plt.subplots(figsize=(5.4, 2.7), layout="constrained")
-    ax.plot(rho, y, color=BLUE, lw=2)
-    ax.plot([0, 1], [y[0], y[-1]], "o", color=BLUE, ms=5)
+    ax.plot(rho, y, color=BLACK, lw=2)
+    ax.plot([0, 1], [y[0], y[-1]], "o", color=BLACK, ms=5)
     ax.annotate(f"{y[0]:.1f} percent: one-year pulse", (0, y[0]), xytext=(0.05, y[0] + 0.5), fontsize=8)
     ax.annotate(f"{y[-1]:.1f} percent: permanent news", (1, y[-1]), xytext=(0.52, y[-1] + 1.5), fontsize=8)
     ax.set(xlabel="Annual persistence of spending news", ylabel="Share recovered (percent)",
